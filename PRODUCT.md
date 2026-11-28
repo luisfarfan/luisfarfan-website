@@ -1,34 +1,11 @@
-## Design Context
+---
+register: brand
+---
 
-### Users
+# luisfarfan.me
 
-- **Who**: Hiring managers, technical founders, and peers evaluating engineering depth (full stack, DevOps, AI).
-- **Context**: Quick scan on desktop or mobile—often from LinkedIn, GitHub, or a résumé link.
-- **Job to be done**: Confirm seniority, stack breadth, and AI credibility in under 2 minutes; find a way to contact or download CV.
+Un visitante llega desde PROXIMA, GitHub o LinkedIn. En la primera pantalla debe identificar a Luis Farfán, qué construye y cuál es su producto principal. Quien quiera evaluar profundidad puede ver una captura real, entender la arquitectura y seguir a un repositorio, artículo o avance verificable.
 
-### Brand Personality
+La voz es directa y concreta. Cada proyecto sitúa su etapa actual y cada fecha de release remite a una fuente. La portada se lee como una publicación de estudio de día, con papel mineral, tinta casi negra y verde ácido. La tipografía combina Archivo con Instrument Serif y usa Geist Mono para fechas y estados. El monograma LF es la firma gráfica. PROXIMA usa una sección amplia con su propia captura, seguido de un índice alineado y fácil de recorrer.
 
-- **Three words**: Confident, technical, editorial.
-- **Tone**: Direct and evidence-led (years shipped, stack, projects), not playful startup fluff.
-- **Emotional goals**: Trust (“this person ships”), clarity (“I know what they do”), and a hint of craft (“they care about the interface”).
-
-### Aesthetic Direction
-
-- **Visual tone**: High-contrast editorial / brutalist-leaning portfolio: Syne headlines, DM Mono for labels and data, paper background, sharp accent (teal `#00c896`), minimal chrome.
-- **Theme**: Light-first (`--paper` base, `--ink` text); respects `prefers-color-scheme` only if you add it later—default stays light for daytime hiring context.
-- **References**: Strong typographic hierarchy, asymmetric hero (text + canvas), monospace “spec sheet” cues.
-- **Anti-references**: Generic “AI slop” gradients-on-dark, purple/cyan glow clichés, card grids with identical icon+title patterns, gradient text, thick side-stripe “callout” borders.
-
-### Design Principles
-
-1. **SEO and semantics first**: Real headings and copy in HTML; canvas and motion are progressive enhancement, not the only source of meaning.
-2. **One hero moment**: The hero canvas is the signature motion; elsewhere keep motion restrained and purposeful.
-3. **Performance is part of the brand**: Prefer static HTML from Astro, defer heavy islands (`client:visible`), respect `prefers-reduced-motion`.
-4. **Clarity over decoration**: Every animation should explain state, hierarchy, or delight once—not compete with readability.
-5. **Accessible by default**: Keyboard-navigable links, visible focus, sufficient contrast, `aria-hidden` on purely decorative visuals.
-
-### Technical constraints
-
-- **Stack**: Astro 4 (static), React islands, Tailwind, `@chenglou/pretext` for fast text measurement/layout around custom canvas regions.
-- **Locales**: Spanish default at `/`, English at `/en/` (Astro built-in i18n routing); keep both copies aligned when changing facts (email, links, years).
-- **Motion**: Transform/opacity where possible; honor reduced motion; avoid animating layout properties for INP/CLS.
+Se genera HTML estático en dos idiomas. La interacción usa enlaces, controles nativos y una animación breve de firma que respeta movimiento reducido. El repositorio centraliza el contenido, las referencias multimedia y los esquemas tipados.

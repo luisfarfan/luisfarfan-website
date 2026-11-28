@@ -1,47 +1,33 @@
-# Luis Farfan — Engineering Portfolio & Technical Blog
+# luisfarfan.me
 
-Bienvenido a mi espacio personal de ingeniería. Este repositorio contiene mi sitio web personal, diseñado para mostrar mi trabajo en **Arquitectura de Software**, **Desarrollo Full-stack** y **Sistemas de Inteligencia Artificial**.
+Web personal de Luis Farfán. Astro 6 genera HTML estático en español e inglés. Usa TypeScript, pnpm y Motion. Producción está preparada para Cloudflare Workers Static Assets.
 
-Este proyecto no es solo un portfolio, sino una pieza de ingeniería en sí misma, optimizada para el rendimiento, el SEO y una experiencia de usuario técnica impecable.
+## Desarrollo
 
-## 🛠️ Stack Tecnológico
+Usar Node 24 y pnpm 10.28.0 (fijado en `package.json`).
 
-He seleccionado cada herramienta para maximizar la velocidad y la flexibilidad:
-
-*   **[Astro 4](https://astro.build)**: El motor principal. Generación de sitios estáticos (SSG) que garantiza una carga instantánea y un SEO perfecto.
-*   **[React 18](https://react.dev)**: Utilizado estratégicamente para "islas" interactivas de alto rendimiento (canvas del Hero, consolas técnicas, terminales).
-*   **[Pretext.js](https://github.com/chenglou/pretext)**: Una librería avanzada de **Cheng Lou** para el diseño de texto de alto rendimiento sin reflows del DOM. Se utiliza en los componentes creativos para garantizar una tipografía fluida y eficiente.
-*   **[Tailwind CSS](https://tailwindcss.com)**: Sistema de diseño atómico para mantener una estética consistente y minimalista.
-*   **[Astro View Transitions](https://docs.astro.build/en/guides/view-transitions/)**: Para lograr una experiencia de Single Page Application (SPA) sin la sobrecarga de un framework pesado.
-
-## ✨ Características Técnicas
-
-*   **Mosaic Hero Canvas**: El nombre en la cabecera se dibuja dinámicamente mediante un mosaico de micro-glifos estilo Matrix, combinando tipografía `Syne` y `DM Mono` con efectos de glitch y repelencia al cursor.
-*   **Arquitectura i18n Nativa**: Soporte completo para español e inglés implementado de forma nativa en Astro, sin dependencias externas pesadas.
-*   **Engineering Chronicles**: Un blog técnico integrado que utiliza Markdown y **Mermaid.js** para diagramas de arquitectura, permitiendo una documentación profunda de casos de estudio.
-*   **SEO & Accesibilidad**: Optimización completa de metadatos Open Graph, Schema.org (Person), Sitemap automático y cumplimiento de estándares de accesibilidad.
-
-## 🏗️ Estructura del Proyecto
-
-*   `src/components/home/`: Secciones principales de la landing (Hero, Stack, Proyectos).
-*   `src/components/pages/`: Lógica de plantillas para la Home y el Blog.
-*   `src/content/blog/`: Artículos técnicos en Markdown (ES/EN).
-*   `src/i18n/`: Diccionarios de internacionalización y configuración de contenidos.
-*   `src/layouts/`: Estructura base con SEO inyectado.
-
-## 🚀 Guía de Inicio
-
-```bash
-# Instalar dependencias
-npm install
-
-# Servidor de desarrollo
-npm run dev
-
-# Generar build de producción
-npm run build
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm check
+pnpm build
+pnpm exec wrangler dev --port 4391
+node scripts/smoke.mjs
 ```
 
----
+Wrangler valida la semántica real de Cloudflare para redirecciones, 404 y cabeceras. El sitio incluye feeds en `/rss.xml` y `/en/rss.xml` y sitemap en `/sitemap-index.xml`.
 
-*Este sitio es un reflejo de mi compromiso con la calidad técnica y la innovación constante. Siéntete libre de explorar el código.*
+## Edición
+
+| Qué publicar | Dónde |
+| --- | --- |
+| Caso de producto o laboratorio | `src/content/projects/{es,en}/<slug>.md` |
+| Artículo | `src/content/blog/{es,en}/<slug>.md` |
+| Versión pública o avance | `src/content/updates/{es,en}/<slug>.md` |
+| Home, páginas editoriales, Ahora y Sobre mí | `src/content/views/{es,en}/` |
+| Registro de capturas, pósteres y videos | `src/content/media.json`, archivos en `public/media/` |
+| Contacto, perfiles y textos de interfaz | `src/config/identity.ts` |
+
+El esquema vive en `src/content.config.ts`. Usa el mismo slug para traducciones, la ruta inglesa lleva prefijo `/en/`. Una entrada publicada en un solo idioma conserva su URL y el selector lleva al inicio del otro idioma. El HTML declara alternates solo si existe la traducción. En proyectos, usa `group: lab` para entradas exclusivas del laboratorio y `featured: true` en un único proyecto por idioma. Usa `cover` únicamente para una imagen, y `media` para la galería. El changelog asocia sus entradas con el slug de un proyecto. Las fechas representan publicación o avance documentado y se formatean en UTC. Conserva las notas históricas con `archive: true`. Las URLs antiguas `/blog/` y `/en/blog/` redirigen al nuevo archivo.
+
+Para fuentes, decisiones de diseño e infraestructura, consulta [decisiones](/docs/decisiones.md) y [despliegue](/docs/despliegue.md).

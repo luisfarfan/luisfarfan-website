@@ -1,15 +1,12 @@
 ---
+archive: true
 title: "Lucho Ecommerce: The Intelligent ERP that Outpaces the Market"
 description: "From a simple cart to a Tax-Native ecosystem: How the integration of AI (Ruflo) and deep fiscal compliance (SIRE) are redefining what an ERP can do for a business."
 date: 2026-04-25
 tags: ["Intelligent ERP", "Pricing Intelligence", "Compliance-as-a-Service", "FastAPI", "Python", "SUNAT", "SIRE", "Clean Architecture", "Redis Streams", "Angular"]
-project: "Lucho Ecommerce"
 lang: "en"
-status: "in-progress"
-progress: 70
 ---
 
-# Lucho Ecommerce: Reimagining the ERP as an Intelligence Ecosystem
 
 > **Note:** Lucho Ecommerce is a personal and private project. Its source code is not public due to the sensitive nature of fiscal integrations and the intellectual property of its AI algorithms.
 

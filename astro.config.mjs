@@ -1,25 +1,15 @@
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import { SITE_URL } from './src/config/origin.mjs';
 
 export default defineConfig({
-  site: 'https://tudominio.com', // <-- mantener en sync con src/config/site.ts
-  i18n: {
-    defaultLocale: 'es',
-    locales: ['es', 'en'],
-    routing: {
-      prefixDefaultLocale: false,
-    },
-  },
-  integrations: [
-    react(),
-    tailwind({ applyBaseStyles: false }),
-    sitemap(),
-  ],
+  site: SITE_URL,
   output: 'static',
-  prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'hover',
-  },
+  trailingSlash: 'always',
+  integrations: [sitemap({
+    filter: (url) => !/\/(404|blog)(\/|$)/.test(new URL(url).pathname),
+    i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
+  })],
+  prefetch: { defaultStrategy: 'hover' },
+  devToolbar: { enabled: false },
 });

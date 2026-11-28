@@ -1,15 +1,12 @@
 ---
+archive: true
 title: "FuZo: Gamifying Amateur Football with AI and Clean Architecture"
 description: "From neighborhood matches to a digital ecosystem: How FuZo addresses the lack of tracking and statistics in the amateur football boom, transforming every game into a professional experience through gamification and smart management."
 date: 2026-04-18
 tags: ["FastAPI", "Python 3.12", "Clean Architecture", "PostgreSQL", "Redis", "OpenAI", "DALL-E", "Docker", "Flutter", "Coolify"]
-project: "FuZo"
 lang: "en"
-status: "in-progress"
-progress: 85
 ---
 
-# FuZo: Digitalizing the Passion of Amateur Football
 
 In cities like Lima, amateur football is a massive social phenomenon. After 6:00 PM, almost every field is packed with friends, neighbors, or coworkers playing "pichangas" (informal matches). However, despite the sheer volume of play, the vast majority of these encounters are forgotten: there’s no record of goals, no performance statistics, and no history to measure progress.
 

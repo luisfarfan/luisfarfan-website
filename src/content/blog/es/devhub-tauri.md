@@ -1,17 +1,14 @@
 ---
+archive: true
 title: "myDevDock: Tu Centro de Mando Local construido con Tauri v2"
 description: "Cansado de navegar por carpetas infinitas? myDevDock es un hub de escritorio de alto rendimiento que centraliza tus repositorios, detecta sus stacks y los lanza en tu editor favorito con un solo clic."
 date: 2026-04-22
 tags: ["Tauri v2", "Rust", "React 19", "Desktop", "Vite", "Tailwind CSS", "Raycast", "Bun"]
-project: "DevHub Tauri"
 lang: "es"
-status: "ready"
-progress: 100
 repositories:
   - { name: "myDevDock", url: "https://github.com/luisfarfan/my-dev-dock" }
 ---
 
-# myDevDock: El Dock Definitivo para Desarrolladores
 
 Como desarrolladores, pasamos gran parte del día saltando entre terminales, editores y carpetas de proyectos. **myDevDock** nace para simplificar ese flujo, proporcionando una interfaz de escritorio fluida, rápida y privada para gestionar todos tus repositorios locales.
 

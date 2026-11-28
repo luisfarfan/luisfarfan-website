@@ -1,17 +1,14 @@
 ---
+archive: true
 title: "CodeReborn Engine: Multi-Agent Orchestration Architecture for Legacy Systems"
 description: "How to build an intelligence engine that transforms complex repositories into structured knowledge using hybrid pipelines and token budget control."
 date: 2026-04-20
 tags: ["AI Orchestration", "CrewAI", "Python", "Tree-sitter", "Langfuse", "LiteLLM", "MCP", "FastAPI", "PostgreSQL", "Redis"]
-project: "CodeReborn"
 lang: "en"
-status: "stopped"
-progress: 100
 repositories:
   - { name: "CodeReborn Engine", url: "https://github.com/luisfarfan/codereborn-engine" }
 ---
 
-# CodeReborn Engine: Systemic Intelligence Over Legacy Chaos
 
 ```mermaid
 flowchart TD

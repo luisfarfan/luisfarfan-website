@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dateLabel, href, entryPath, type Locale } from '../lib/content';
+interface Props { entries: CollectionEntry<'writing'>[]; lang: Locale }
+const { entries, lang } = Astro.props;
+---
+<ul class="entry-list clean">
+  {entries.map((entry) => <li>
+    <a href={href(lang, entryPath(entry))}>
+      <time class="eyebrow" datetime={entry.data.date.toISOString().slice(0, 10)}>{dateLabel(entry.data.date, lang)}</time>
+      <div><h3>{entry.data.title}</h3><p>{entry.data.description}</p></div>
+      <span class="row-arrow" aria-hidden="true">↗</span>
+    </a>
+  </li>)}
+</ul>

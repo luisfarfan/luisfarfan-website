@@ -1,17 +1,14 @@
 ---
+archive: true
 title: "Auto-reel: Content Generation Platform with AI and Remotion"
 description: "How to build an automated video factory that transforms prompts into Reels, Shorts, and technical videos using a distributed architecture with FastAPI, React, and Remotion."
 date: 2026-04-26
 tags: ["AI Automation", "Remotion", "FastAPI", "React 18", "Ollama", "fal.ai", "Celery", "Redis", "PostgreSQL", "Selenium"]
-project: "Auto-reel"
 lang: "en"
-status: "ready"
-progress: 100
 repositories:
   - { name: "Auto-reel", url: "https://github.com/luisfarfan/auto-reel" }
 ---
 
-# Auto-reel: From Idea to Final Video Without Touching an Editor
 
 Creating vertical content (Reels, TikToks, Shorts) is one of the most repetitive and time-consuming tasks. **Auto-reel** is a comprehensive platform designed to automate this entire process, from initial research to final publishing, using a modern microservices architecture and code-based rendering engines.
 

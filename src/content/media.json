@@ -1,0 +1,83 @@
+{
+  "proxima": {
+    "kind": "image",
+    "src": "/media/proxima.webp",
+    "width": 1360,
+    "height": 944,
+    "alt": {
+      "es": "Tienda 214store con navegación y catálogo de componentes de PC",
+      "en": "214store storefront with navigation and a catalog of PC components"
+    },
+    "caption": {
+      "es": "Captura de 214store, tienda de demostración de PROXIMA",
+      "en": "Capture of 214store, a PROXIMA demo storefront"
+    }
+  },
+  "motive": {
+    "kind": "image",
+    "src": "/media/motive.webp",
+    "width": 1300,
+    "height": 885,
+    "alt": {
+      "es": "Estudio nativo de MOTIVE con lienzo, capas, escenas y medidor de audio",
+      "en": "MOTIVE’s native studio with canvas, layers, scenes and an audio meter"
+    },
+    "caption": {
+      "es": "Captura del editor en la vista previa de desarrollo",
+      "en": "Editor capture from the developer preview"
+    }
+  },
+  "forma": {
+    "kind": "image",
+    "src": "/media/forma.webp",
+    "width": 884,
+    "height": 160,
+    "alt": {
+      "es": "Muestra renderizada de los glifos H, O, n y o",
+      "en": "Rendered type specimen of the glyphs H, O, n and o"
+    },
+    "caption": {
+      "es": "Espécimen exportado por el núcleo de FORMA",
+      "en": "Specimen exported by the FORMA core"
+    }
+  },
+  "nivuki": {
+    "kind": "image",
+    "src": "/media/nivuki.webp",
+    "width": 540,
+    "height": 960,
+    "alt": {
+      "es": "Vivi prepara brochetas en el puesto virtual de NIVUKI",
+      "en": "Vivi grills skewers at NIVUKI’s virtual food stand"
+    },
+    "caption": {
+      "es": "La Brasita en NIVUKI WORLDS",
+      "en": "La Brasita in NIVUKI WORLDS"
+    }
+  },
+  "nivuki-demo": {
+    "kind": "video",
+    "src": "/media/nivuki-demo.mp4",
+    "width": 480,
+    "height": 854,
+    "poster": "nivuki",
+    "caption": {
+      "es": "Demo sin audio. Vivi atiende los pedidos y cocina en el puesto de anticuchos.",
+      "en": "Silent demo. Vivi takes orders and cooks at the anticucho stand."
+    }
+  },
+  "my-dev-dock": {
+    "kind": "image",
+    "src": "/media/my-dev-dock.webp",
+    "width": 1300,
+    "height": 900,
+    "alt": {
+      "es": "Interfaz de myDevDock que lista proyectos y grupos locales",
+      "en": "myDevDock interface listing local projects and groups"
+    },
+    "caption": {
+      "es": "Panel de proyectos del repositorio público",
+      "en": "Project dashboard from the public repository"
+    }
+  }
+}

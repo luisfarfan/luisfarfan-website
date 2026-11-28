@@ -1,15 +1,12 @@
 ---
+archive: true
 title: "FuZo: Gamificando el Fútbol Amateur con IA y Clean Architecture"
 description: "De los partidos de barrio al ecosistema digital: Cómo FuZo resuelve la falta de registro y seguimiento en el fútbol amateur, transformando cada partido en una experiencia profesional mediante gamificación y gestión inteligente."
 date: 2026-04-18
 tags: ["FastAPI", "Python 3.12", "Clean Architecture", "PostgreSQL", "Redis", "OpenAI", "DALL-E", "Docker", "Flutter", "Coolify"]
-project: "FuZo"
 lang: "es"
-status: "in-progress"
-progress: 85
 ---
 
-# FuZo: Digitalizando la Pasión del Fútbol Amateur
 
 En ciudades como Lima, el fútbol amateur es un fenómeno social masivo. A partir de las 6:00 PM, casi todas las canchas están llenas de amigos, vecinos o colegas de trabajo jugando "pichangas". Sin embargo, a pesar del volumen de juego, la gran mayoría de estos encuentros quedan en el olvido: no hay registro de goles, estadísticas de rendimiento ni un historial que permita medir el progreso.
 

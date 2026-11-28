@@ -1,17 +1,14 @@
 ---
+archive: true
 title: "CodeReborn Engine: Arquitectura de Orquestación Multi-Agente para Código Legado"
 description: "Cómo construir un motor de inteligencia que transforma repositorios complejos en conocimiento estructurado mediante pipelines híbridos y control de presupuesto de tokens."
 date: 2026-04-20
 tags: ["AI Orchestration", "CrewAI", "Python", "Tree-sitter", "Langfuse", "LiteLLM", "MCP", "FastAPI", "PostgreSQL", "Redis"]
-project: "CodeReborn"
 lang: "es"
-status: "stopped"
-progress: 100
 repositories:
   - { name: "CodeReborn Engine", url: "https://github.com/luisfarfan/codereborn-engine" }
 ---
 
-# CodeReborn Engine: Inteligencia Sistémica sobre el Caos Legacy
 
 ```mermaid
 flowchart TD
