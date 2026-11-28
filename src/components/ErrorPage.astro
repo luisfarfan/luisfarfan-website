@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import { href, view, type Locale } from '../lib/content';
+import { ui } from '../config/identity';
+const { lang } = Astro.props as { lang: Locale };
+const other = lang === 'es' ? 'en' : 'es';
+const page = await view(lang, '404');
+---
+<Site lang={lang} path="404" title={page.data.title} description={page.data.description} alternate={false} noindex>
+  <div class="shell interior">
+    <header class="page-title">
+      <p class="eyebrow">404</p>
+      <h1>{page.data.title}</h1>
+      <p class="page-deck">{page.data.description}</p>
+    </header>
+    <div class="detail-links">
+      <a class="button" href={href(lang)}>{ui[lang].home} <span aria-hidden="true">↗</span></a>
+      <a class="quiet-link" href={href(other)} lang={other}>{ui[other].home}</a>
+    </div>
+  </div>
+</Site>

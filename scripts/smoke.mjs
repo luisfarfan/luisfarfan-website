@@ -25,6 +25,7 @@ await Promise.all([
   check('/robots.txt', 200, 'https://luisfarfan.me/sitemap-index.xml'),
   check('/media/social.jpg', 200),
   check('/unexpected-route-for-smoke-test/', 404, 'noindex'),
+  check('/en/unexpected-route-for-smoke-test/', 404, '<html lang="en">'),
 ]);
 
 const legacy = await check('/en/blog/fuzo/', 301);
