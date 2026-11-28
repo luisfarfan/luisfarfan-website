@@ -24,8 +24,13 @@ media:
 - nivuki-demo
 links: []
 cover: nivuki
+layout: split
 ---
 
-NIVUKI WORLDS takes place at La Brasita, a virtual anticucho stand. Vivi prepares orders, the queue moves, and the scene stays alive between interactions. The vertical format is designed for livestreams.
+## Designing a scene that stays alive
 
-The video shows the NIVUKI WORLDS prototype. Little Burger Club is a separate exploration with its own native simulation.
+NIVUKI WORLDS takes place in La Brasita, a virtual anticucho stand. Vivi prepares orders, the queue moves, and the scene stays active between interactions. The vertical composition gives the stand and the action in the foreground room to breathe.
+
+## Keeping world state separate from stream events
+
+The simulation needs to keep working between orders and reactions. In the demo, those events are local. Platform adapters are future work. The video shows NIVUKI WORLDS. Little Burger Club is a separate line of work with its own native simulation in Godot.

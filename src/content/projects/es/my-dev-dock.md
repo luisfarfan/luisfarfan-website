@@ -25,6 +25,13 @@ links:
 - name: GitHub
   url: https://github.com/luisfarfan/my-dev-dock
 cover: my-dev-dock
+layout: split
 ---
 
-myDevDock surgió al tener que volver a abrir el mismo conjunto de repositorios cada vez que cambiaba de contexto. Los grupos guardan esa selección y la convierten en una acción que se puede repetir.
+## Volver al mismo contexto
+
+myDevDock agrupa repositorios que sueles abrir juntos. Un grupo guarda una selección de carpetas y la vuelve a abrir en tu editor. Es útil cuando una tarea cruza una API, una interfaz y su documentación.
+
+## Descubrimiento local y accesos repetibles
+
+La aplicación detecta repositorios y monorepos en las carpetas registradas. Mantiene separadas la detección y la acción de abrir un grupo. El grupo funciona desde el escritorio o desde Raycast. La nota [Agrupar repositorios en myDevDock](/writing/devhub-tauri/) entra en esa decisión.

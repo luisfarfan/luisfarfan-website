@@ -1,0 +1,12 @@
+---
+import { topics, type Topic } from '../config/topics';
+import { ui } from '../config/identity';
+import { href, type Locale } from '../lib/content';
+interface Props { lang: Locale; items: Topic[]; current?: Topic }
+const { lang, items, current } = Astro.props;
+---
+<nav class="topic-links" aria-label={ui[lang].topics}>
+  <ul class="clean">
+    {items.map((tag) => <li><a href={href(lang, `writing/tags/${tag}`)} aria-current={tag === current ? 'page' : undefined}>{topics[tag][lang]}</a></li>)}
+  </ul>
+</nav>

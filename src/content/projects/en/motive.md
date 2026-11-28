@@ -25,8 +25,15 @@ links:
 - name: GitHub
   url: https://github.com/luisfarfan/motive
 cover: motive
+layout: split
 ---
 
-MOTIVE explores how to control a live production from different entry points while keeping studio state together. The scene open in the editor is the one the CLI reads or an agent edits through MCP.
+## One production, three ways to control it
 
-The developer preview supports recording and local streaming tests. The repository explains how to build it and which workflows have been verified.
+The scene open in the editor is the one the CLI reads or an agent edits through MCP. The core owns production state. The interface reflects it and turns operator actions into operations against the same engine.
+
+## The challenge of editing during a stream
+
+A command against an earlier scene revision can undo an operator’s latest change. MOTIVE tests controls that reject stale operations and separate editing from outputs. The capture shows the native editor with a test source.
+
+The developer preview supports local recording and streaming tests. The repository explains how to build it and which workflows are verified.

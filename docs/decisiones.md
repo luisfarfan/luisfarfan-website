@@ -12,16 +12,10 @@ Los metadatos de 215 repositorios de GitHub orientaron la selección. Para los c
 | myDevDock | [Repositorio y captura](https://github.com/luisfarfan/my-dev-dock), [releases](https://github.com/luisfarfan/my-dev-dock/releases) |
 | Rumia | [README y límites del experimento](https://github.com/luisfarfan/rumia) |
 
-Se conservan cinco entradas en dos idiomas como archivo histórico. PROXIMA se presenta en preparación para el lanzamiento. REIN figura como código abierto. MOTIVE, FORMA y NIVUKI tienen estados de madurez distintos. Se publican solo enlaces y capturas aptos para visitantes externos.
+Se conservan las URLs y fechas originales de cinco notas históricas en cada idioma. Esta edición revisa su contenido para preservar las decisiones técnicas y retirar afirmaciones promocionales o desactualizadas. El historial del backend registra el cambio de nombre de Lucho Ecommerce a PROXIMA el 29 de abril de 2026. Ese registro confirma el cambio de nombre. El sitio público de PROXIMA y su ficha son las referencias para el alcance actual.
 
-## Diseño
-
-- [Guillermo Rauch](https://rauchg.com/) usa un índice cronológico que da peso al título de cada texto. El mismo principio organiza Escritura y Changelog.
-- [Maggie Appleton](https://maggieappleton.com/) distingue los formatos por cómo evolucionan. Eso inspiró la relación entre Escritura, Lab y Ahora.
-- [Rauno Freiberg](https://rauno.me/) establece una identidad con una introducción breve. La portada usa el nombre, dos familias en contraste y una firma geométrica.
-
-El proyecto usa el registro de marca de Impeccable. El hero lleva un monograma propio porque el avatar público de GitHub es un identicon. Le sigue la evidencia visual del producto principal. El catálogo usa filas tipográficas para que sea fácil comparar descripción y estado.
+La portada adopta una composición personal y editorial. Las cinco referencias, el sistema tipográfico y el comportamiento de ambos temas están documentados en [DESIGN.md](../DESIGN.md).
 
 ## Arquitectura
 
-`proxima-website` usa Astro 6, pnpm 10.28.0, Fontsource, Motion, RSS y sitemap. La web personal adopta esas convenciones en un sitio estático independiente. La portada carga Motion Mini si el usuario admite movimiento. El menú es HTML nativo con mejoras de teclado y puntero. Las fuentes son locales. Las rutas de detalle y los alternates se generan a partir de las colecciones. Los metadatos sociales y Schema.org se generan junto con el HTML.
+`proxima-website` usa Astro 6, pnpm 10.28.0, Fontsource, Motion, RSS y sitemap. La web personal adopta esas convenciones en un sitio estático independiente. La preferencia de tema se aplica antes de pintar la página. Motion Mini carga al cambiar el tema si el usuario admite movimiento. Las transiciones entre documentos usan la API nativa del navegador. Las fuentes son locales. Shiki destaca el código en la compilación. Mermaid se carga en el cliente solo en artículos que incluyen diagramas, con el código como respaldo. Las rutas de detalle y los alternates se generan a partir de las colecciones. Los metadatos sociales y Schema.org se generan junto con el HTML.

@@ -1,4 +1,5 @@
 import rss from '@astrojs/rss';
+import { topics } from '../config/topics';
 import type { APIContext } from 'astro';
 import { identity, ui } from '../config/identity';
 import { content, entryPath, href, view, type Locale } from './content';
@@ -15,7 +16,7 @@ export async function feed(context: APIContext, lang: Locale) {
       description: entry.data.description,
       pubDate: entry.data.date,
       link: href(lang, entryPath(entry)),
-      categories: entry.data.tags,
+      categories: entry.data.tags.map((tag) => topics[tag][lang]),
     })),
   });
 }

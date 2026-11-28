@@ -1,14 +1,14 @@
 ---
 import { media, type Locale } from '../lib/content';
 import { ui } from '../config/identity';
-interface Props { id: string; lang: Locale; caption?: boolean; priority?: boolean }
-const { id, lang, caption = false, priority = false } = Astro.props;
+interface Props { id: string; lang: Locale; caption?: boolean; descriptive?: boolean; priority?: boolean }
+const { id, lang, caption = false, descriptive = false, priority = false } = Astro.props;
 const item = await media(id);
 const poster = item.kind === 'video' ? await media(item.poster) : undefined;
 ---
 <figure class:list={['media', { 'media-video': item.kind === 'video' }]}>
   {item.kind === 'image' ? (
-    <img src={item.src} width={item.width} height={item.height} alt={caption ? item.alt[lang] : ''}
+    <img src={item.src} width={item.width} height={item.height} alt={caption || descriptive ? item.alt[lang] : ''}
       loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" />
   ) : (
     <>

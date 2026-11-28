@@ -25,6 +25,13 @@ links:
 - name: GitHub
   url: https://github.com/luisfarfan/my-dev-dock
 cover: my-dev-dock
+layout: split
 ---
 
-myDevDock grew out of reopening the same set of repositories whenever I changed contexts. Groups save that selection and turn it into a repeatable action.
+## Returning to the same context
+
+myDevDock groups repositories you usually open together. A group saves a set of folders and reopens them in your editor. That helps when a task crosses an API, an interface, and its documentation.
+
+## Local discovery and repeatable commands
+
+The app detects repositories and monorepos in registered folders. It keeps discovery separate from the action of opening a group. The group works from the desktop or Raycast. [Grouping repositories in myDevDock](/en/writing/devhub-tauri/) goes into that decision.

@@ -24,8 +24,13 @@ links:
 - name: GitHub
   url: https://github.com/luisfarfan/forma
 cover: forma
+layout: essay
 ---
 
-La primera prueba de FORMA fue pedir a dos agentes que dibujaran un conjunto corto de glifos, corrigieran la geometría y exportaran un TTF. El espécimen de esta página viene de esa prueba.
+## De los contornos al archivo de fuente
 
-El trabajo inicial se concentra en el núcleo y las interfaces sin GUI. El repositorio documenta el estado de cada hito.
+La primera prueba de FORMA pidió a dos agentes que dibujaran un conjunto corto de glifos, corrigieran la geometría y exportaran un TTF. El espécimen de esta página viene de esa prueba.
+
+## Elegir el núcleo antes que la interfaz
+
+Un editor y un agente necesitan las mismas operaciones de documento. El núcleo Rust concentra esas operaciones, mientras la CLI y MCP ofrecen dos formas de ejecutarlas. Validar un contorno y poder exportar el resultado son pasos verificables sin una interfaz gráfica. El repositorio detalla el estado de los hitos.

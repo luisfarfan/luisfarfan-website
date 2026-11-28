@@ -23,8 +23,13 @@ media: []
 links:
 - name: GitHub
   url: https://github.com/luisfarfan/rein-agentic-kit
+layout: essay
 ---
 
-REIN starts with a practical question: what evidence do I need before accepting a change written with an agent? The repository shows workflows for different scopes and examples for trying each check independently.
+## An engineering decision you can review
 
-The workflow supports Claude Code and Codex. The documentation covers working in the current session and coordinating Orca workers.
+REIN starts with a question: what evidence do I need before accepting a change written with an agent? Work begins in the current Claude Code or Codex session. Orca comes in when several tasks need coordination.
+
+## The scope of the change determines the checks
+
+A local adjustment can be checked with a diff and a test. A change that crosses components may need a second reading of the assumptions. The repository includes examples of applying different controls. [What makes a code change verifiable](/en/writing/verifiable-code-changes/) explains the judgment behind those decisions.

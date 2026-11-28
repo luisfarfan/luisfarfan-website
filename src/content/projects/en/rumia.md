@@ -20,6 +20,13 @@ media: []
 links:
 - name: GitHub
   url: https://github.com/luisfarfan/rumia
+layout: essay
 ---
 
-Rumia explores what happens after saving a link. The repository documents multimodal ingestion, optional local services, and the prototype’s limits.
+## Finding what you saved
+
+Rumia explores what happens after you save a link. A video, a carousel, and a webpage need different ways of extracting information. The experiment puts the results together so they can be searched later.
+
+## Keeping the connection to the source
+
+A search result is easier to evaluate when you can get back to the content it came from. The repository documents multimodal ingestion, optional local services, and the prototype’s limits.

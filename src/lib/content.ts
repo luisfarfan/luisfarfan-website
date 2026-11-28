@@ -40,6 +40,13 @@ export async function media(id: string) {
   return item.data;
 }
 
-export function entryPath(entry: CollectionEntry<'projects' | 'writing'>) {
+export function entryPath(entry: Pick<CollectionEntry<"projects" | "writing">, "id" | "collection">) {
   return `${entry.collection}/${slug(entry)}`;
+}
+
+export function readingMinutes(body = '') {
+  const prose = body.replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, ' ')
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ');
+  return Math.max(1, Math.ceil((prose.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)?.length ?? 0) / 220));
 }

@@ -1,0 +1,115 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { identity, ui } from '../config/identity';
+import { dateLabel, href, readingMinutes, type Locale } from '../lib/content';
+import EntryList from './EntryList.astro';
+import Media from './Media.astro';
+import TopicLinks from './TopicLinks.astro';
+
+interface Props { entry: CollectionEntry<'writing'>; writing: CollectionEntry<'writing'>[]; lang: Locale }
+const { entry, writing, lang } = Astro.props;
+const { data } = entry;
+const t = ui[lang];
+const { Content, headings } = await render(entry);
+const outline = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const related = writing
+  .filter((candidate) => candidate.id !== entry.id && candidate.data.tags.some((tag) => data.tags.includes(tag)))
+  .sort((a, b) => Number(a.data.archive) - Number(b.data.archive)
+    || b.data.tags.filter((tag) => data.tags.includes(tag)).length - a.data.tags.filter((tag) => data.tags.includes(tag)).length)
+  .slice(0, 3);
+---
+<article class="article">
+  <header class="article-header">
+    <a class="back quiet-link" href={href(lang, 'writing')}><span aria-hidden="true">←</span> {t.nav.writing}</a>
+    <h1>{data.title}</h1>
+    <p class="page-deck">{data.description}</p>
+    <div class="byline">
+      <a href={href(lang, 'about')}>{identity.name}</a>
+      <time datetime={data.date.toISOString().slice(0, 10)}>{dateLabel(data.date, lang)}</time>
+      <span>{readingMinutes(entry.body)} {t.readingTime}</span>
+      {data.archive && <span class="archive-label">{t.archive}</span>}
+    </div>
+    <TopicLinks lang={lang} items={data.tags} />
+  </header>
+  <div class="article-grid">
+    {outline.filter(({ depth }) => depth === 2).length >= 3 && <aside class="toc">
+      <nav aria-label={t.contents}>
+        <details open>
+          <summary>{t.contents}</summary>
+          <ol class="clean">
+            {outline.map((heading) => <li class:list={{ 'toc-child': heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+          </ol>
+        </details>
+      </nav>
+    </aside>}
+    <div class="article-content">
+      <div class="prose article-prose" data-article-content
+        data-copy={t.copy} data-copied={t.copied} data-copy-error={t.copyError}
+        data-diagram-source={t.diagramSource} data-wide-table={t.wideTable}>
+        {data.archive && <p class="archive-note">{t.archiveNotice}</p>}
+        <Content />
+        {data.media.map((id) => <Media id={id} lang={lang} caption />)}
+      </div>
+      {data.repositories.length > 0 && <div class="detail-links">
+        {data.repositories.map(({ name, url }) => <a class="quiet-link" href={url}>{name} <span aria-hidden="true">↗</span></a>)}
+      </div>}
+      {related.length > 0 && <section class="related">
+        <h2>{t.related}</h2><EntryList entries={related} lang={lang} compact />
+      </section>}
+    </div>
+  </div>
+</article>
+<script>
+  const article = document.querySelector<HTMLElement>('[data-article-content]');
+  if (article) {
+    const outline = document.querySelector<HTMLDetailsElement>('.toc details');
+    if (outline && matchMedia('(max-width: 43rem)').matches) outline.open = false;
+    const labels = article.dataset;
+    const snippets = article.querySelectorAll<HTMLPreElement>('pre:not([data-language="mermaid"])');
+    for (const pre of snippets) {
+      const code = pre.querySelector('code');
+      if (!code || !navigator.clipboard) continue;
+      const figure = document.createElement('div');
+      figure.className = 'code-block';
+      const toolbar = document.createElement('div');
+      toolbar.className = 'code-toolbar';
+      const language = document.createElement('span');
+      language.textContent = pre.dataset.language ?? '';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = labels.copy ?? '';
+      const status = document.createElement('span');
+      status.className = 'code-feedback';
+      status.setAttribute('role', 'status');
+      let reset: ReturnType<typeof setTimeout>;
+      button.addEventListener('click', async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? '');
+          status.textContent = labels.copied ?? '';
+        } catch {
+          status.textContent = labels.copyError ?? '';
+        }
+        reset = setTimeout(() => { status.textContent = ''; }, 2400);
+      });
+      pre.before(figure);
+      toolbar.append(language, status, button);
+      figure.append(toolbar, pre);
+    }
+    for (const table of article.querySelectorAll('table')) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'data-table';
+      wrapper.setAttribute('aria-label', labels.wideTable ?? '');
+      wrapper.setAttribute('role', 'region');
+      table.before(wrapper);
+      wrapper.append(table);
+      const watch = new ResizeObserver(() => { wrapper.tabIndex = wrapper.scrollWidth > wrapper.clientWidth ? 0 : -1; });
+      watch.observe(wrapper);
+      watch.observe(table);
+    }
+    const diagrams = Array.from(article.querySelectorAll<HTMLPreElement>('pre[data-language="mermaid"]'));
+    if (diagrams.length) {
+      void import('../lib/diagrams').then(({ setupDiagrams }) => setupDiagrams(diagrams, labels.diagramSource ?? 'Mermaid')).catch(() => {});
+    }
+  }
+</script>

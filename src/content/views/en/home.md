@@ -1,8 +1,9 @@
 ---
-lang: "en"
-title: "Luis Farfán"
-description: "Founder of PROXIMA and software engineer in Lima, Peru. Building products for commerce, creative work, and software development."
+lang: en
+title: Luis Farfán
+description: Luis Farfán, founder of PROXIMA and software engineer in Lima, Peru. Projects and notes on engineering, AI, and product.
 ---
 
+I’m a software engineer and the founder of [PROXIMA](/en/projects/proxima/). I started out at INEI and have worked in architecture, full-stack development, and frontend leadership with teams in Peru, Spain, and Chile.
 
-I started out building applications and APIs at INEI. The work took me from Lima to Madrid and to engineering teams in Chile, through architecture and frontend leadership roles. Today I bring that experience to PROXIMA.
+I write about the problems that come up once people use a product: keeping data correct, verifying changes, and building tools for people who create with software.

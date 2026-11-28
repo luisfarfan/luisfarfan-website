@@ -1,69 +1,68 @@
 ---
 import { render } from 'astro:content';
 import { identity, ui } from '../config/identity';
-import { href, content, view, type Locale } from '../lib/content';
+import { href, content, dateLabel, slug, view, type Locale } from '../lib/content';
 import Flagship from './Flagship.astro';
 import ProjectList from './ProjectList.astro';
 import EntryList from './EntryList.astro';
-interface Props { lang: Locale }
-const { lang } = Astro.props;
+import Media from './Media.astro';
+const { lang } = Astro.props as { lang: Locale };
 const t = ui[lang];
-const { projects, writing } = await content(lang);
-const [now, home] = await Promise.all([view(lang, 'now'), view(lang, 'home')]);
-const { Content: Background } = await render(home);
+const [{ projects, writing, updates }, home] = await Promise.all([content(lang), view(lang, 'home')]);
+const { Content: Bio } = await render(home);
 const flagship = projects.find((project) => project.data.featured);
-if (!flagship) throw new Error(`No flagship in ${lang}`);
-const selected = projects.filter((project) => project.data.group === 'project' && project.id !== flagship.id).slice(0, 4);
+const selected = projects.filter((project) => project.data.group === 'project' && !project.data.featured);
+const notes = writing.filter(({ data }) => !data.archive).slice(0, 3);
 ---
-<div class="shell">
-  <section class="home-hero">
-    <div class="hero-copy">
-      <p class="eyebrow hero-role">{t.role}</p>
-      <h1 aria-label={identity.name}>{t.headline[0]} <span>{t.headline[1]}</span></h1>
-      <p class="hero-premise">{t.premise}</p>
-      <div class="hero-actions">
-        <a class="button" href={href(lang, 'projects')}>{t.work} <span aria-hidden="true">↗</span></a>
-        <a class="quiet-link" href={href(lang, 'about')}>{t.nav.about}</a>
-      </div>
-    </div>
-    <div class="hero-side">
-      <div class="signature" aria-hidden="true">
-        <div class="signature-grid"></div>
-        <div class="signature-mark">
-          <i class="shape shape-l"></i><i class="shape shape-f"></i>
-        </div>
-        <div class="signature-corner top-left"></div><div class="signature-corner top-right"></div>
-        <div class="signature-corner bottom-left"></div><div class="signature-corner bottom-right"></div>
-      </div>
-      <div class="hero-address"><span>{t.city}</span><span>12.05° S / 77.04° W</span></div>
-    </div>
-  </section>
-  <div class="focus-line">
-    <a href={href(lang, 'now')}><span class="dot"></span><span class="eyebrow">{now.data.title}</span> <span>{flagship.data.title} · {t.focus}</span><span class="tiny-arrow" aria-hidden="true">↗</span></a>
-  </div>
-  <Flagship project={flagship} lang={lang} />
-  <section class="home-section">
-    <header class="section-heading"><h2>{t.selected}</h2><a class="quiet-link" href={href(lang, 'projects')}>{t.allProjects} <span aria-hidden="true">↗</span></a></header>
-    <ProjectList projects={selected} lang={lang} />
-  </section>
-  <section class="home-section home-background">
-    <h2>{t.nav.about}</h2>
+<div class="shell home">
+  <section class="home-intro">
     <div>
-      <Background />
-      <a class="quiet-link" href={href(lang, 'about')}>{t.nav.about} <span aria-hidden="true">↗</span></a>
+      <p class="location">{t.city}</p>
+      <h1>{home.data.title}</h1>
+      <div class="intro-prose"><Bio /></div>
+      <ul class="clean social-links">
+        {identity.profiles.map(({ name, url }) => <li><a href={url}>{name} <span aria-hidden="true">↗</span></a></li>)}
+        <li><a href={`mailto:${identity.email}`}>{t.email} <span aria-hidden="true">↗</span></a></li>
+      </ul>
     </div>
+    <aside class="intro-aside">
+      {home.data.portrait
+        ? <div class="portrait"><Media id={home.data.portrait} lang={lang} descriptive priority /></div>
+        : <div class="portrait portrait-placeholder" aria-hidden="true"></div>}
+      <a class="now-link" href={href(lang, 'now')}>
+        <span class="meta"><i></i>{t.nav.now}</span>
+        <span>{t.focus} <span aria-hidden="true">↗</span></span>
+      </a>
+    </aside>
   </section>
   <section class="home-section">
-    <header class="section-heading"><h2>{t.newest}</h2><a class="quiet-link" href={href(lang, 'writing')}>{t.allWriting} <span aria-hidden="true">↗</span></a></header>
-    <EntryList entries={writing.slice(0, 3)} lang={lang} />
+    <header class="section-heading">
+      <h2>{t.selected}</h2><a href={href(lang, 'projects')} class="quiet-link">{t.allProjects}</a>
+    </header>
+    {flagship && <Flagship project={flagship} lang={lang} />}
   </section>
+  <div class="home-work-index">
+    <section>
+      <header class="section-heading"><h2>{t.otherWork}</h2><a href={href(lang, 'lab')} class="quiet-link">{t.nav.lab}</a></header>
+      <ProjectList projects={selected} lang={lang} compact />
+    </section>
+    <div class="home-journal">
+      <section>
+        <header class="section-heading"><h2>{t.newest}</h2><a href={href(lang, 'writing')} class="quiet-link">{t.allWriting}</a></header>
+        <EntryList entries={notes} lang={lang} compact />
+      </section>
+      <section>
+        <header class="section-heading"><h2>{t.recentUpdates}</h2></header>
+        <ul class="clean home-updates">
+          {updates.slice(0, 3).map((update) => <li>
+            <a href={`${href(lang, 'changelog')}#${slug(update)}`}>
+              <time class="meta" datetime={update.data.date.toISOString().slice(0, 10)}>{dateLabel(update.data.date, lang)}</time>
+              {update.data.title}
+            </a>
+          </li>)}
+        </ul>
+        <a class="quiet-link" href={href(lang, 'changelog')}>{t.nav.changelog} <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </div>
 </div>
-<script>
-  const mark = document.querySelector<HTMLElement>('.signature-mark');
-  if (mark && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    import('motion/mini').then(({ animate }) => {
-      animate(mark, { transform: ['translateY(12px) scale(.94)', 'translateY(0) scale(1)'], opacity: [.55, 1] },
-        { duration: .65, ease: [.22, 1, .36, 1] });
-    });
-  }
-</script>

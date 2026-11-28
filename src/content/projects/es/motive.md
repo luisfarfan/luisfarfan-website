@@ -25,8 +25,15 @@ links:
 - name: GitHub
   url: https://github.com/luisfarfan/motive
 cover: motive
+layout: split
 ---
 
-MOTIVE explora cómo controlar un directo desde distintos puntos de entrada sin dividir el estado del estudio. Una escena abierta en el editor es la misma que lee la CLI o modifica un agente mediante MCP.
+## Una producción, tres formas de controlarla
 
-La vista previa de desarrollo permite grabar y probar streaming local. El repositorio documenta cómo compilarla y qué flujos están verificados.
+La escena abierta en el editor es la misma que lee la CLI o modifica un agente mediante MCP. El núcleo contiene el estado de la producción. La interfaz lo presenta y traduce las acciones del operador en operaciones del mismo motor.
+
+## El desafío de editar durante un directo
+
+Si un comando actúa sobre una revisión anterior de la escena, puede deshacer el trabajo que el operador acaba de hacer. MOTIVE prueba controles para rechazar operaciones obsoletas y mantener separadas la edición y las salidas. La captura muestra el editor nativo con una fuente de prueba.
+
+La vista previa de desarrollo permite grabar y probar streaming local. El repositorio explica cómo compilarla y qué recorridos se han verificado.

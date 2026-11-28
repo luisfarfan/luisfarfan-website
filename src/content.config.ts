@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
+import { topics, type Topic } from './config/topics';
 import { z } from 'astro/zod';
 
 const locale = z.enum(['es', 'en']);
@@ -16,6 +17,7 @@ export const collections = {
     schema: title.extend({
       lang: locale, order: z.number().int().nonnegative(), category: z.string(),
       status, group: z.enum(['project', 'lab']), featured: z.boolean().default(false),
+      layout: z.enum(['feature', 'split', 'essay']).default('essay'),
       stack: z.array(z.string()).min(1), cover: mediaId.optional(), media: z.array(mediaId).default([]),
       links: z.array(link).default([]),
       architecture: z.array(z.object({ name: z.string(), text: z.string() })).min(2),
@@ -24,7 +26,8 @@ export const collections = {
   writing: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
     schema: title.extend({
-      lang: locale, date: z.coerce.date(), tags: z.array(z.string()),
+      lang: locale, date: z.coerce.date(), tags: z.array(z.enum(Object.keys(topics) as [Topic, ...Topic[]])).min(1),
+      media: z.array(mediaId).default([]),
       archive: z.boolean().default(false), repositories: z.array(link).default([]),
     }),
   }),
@@ -37,7 +40,7 @@ export const collections = {
   }),
   views: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/views' }),
-    schema: title.extend({ lang: locale, date: z.coerce.date().optional() }),
+    schema: title.extend({ lang: locale, date: z.coerce.date().optional(), portrait: mediaId.optional() }),
   }),
   media: defineCollection({
     loader: file('./src/content/media.json'),

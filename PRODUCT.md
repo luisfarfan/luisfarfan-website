@@ -4,8 +4,10 @@ register: brand
 
 # luisfarfan.me
 
-Un visitante llega desde PROXIMA, GitHub o LinkedIn. En la primera pantalla debe identificar a Luis Farfán, qué construye y cuál es su producto principal. Quien quiera evaluar profundidad puede ver una captura real, entender la arquitectura y seguir a un repositorio, artículo o avance verificable.
+Es la web personal de un ingeniero y fundador. Una visita suele empezar por una nota, un enlace a GitHub o el nombre de PROXIMA. La portada cuenta quién es Luis en primera persona y sitúa su trabajo actual cerca de sus artículos y experimentos. Las notas se pueden recorrer por fecha, por tema o desde un caso técnico.
 
-La voz es directa y concreta. Cada proyecto sitúa su etapa actual y cada fecha de release remite a una fuente. La portada se lee como una publicación de estudio de día, con papel mineral, tinta casi negra y verde ácido. La tipografía combina Archivo con Instrument Serif y usa Geist Mono para fechas y estados. El monograma LF es la firma gráfica. PROXIMA usa una sección amplia con su propia captura, seguido de un índice alineado y fácil de recorrer.
+La voz es directa, concreta y curiosa. Los casos cuentan qué problema motivó el trabajo, qué se puede observar y dónde están los límites. Las notas del archivo conservan su URL y fecha original, con revisión de afirmaciones y definiciones que envejecieron.
 
-Se genera HTML estático en dos idiomas. La interacción usa enlaces, controles nativos y una animación breve de firma que respeta movimiento reducido. El repositorio centraliza el contenido, las referencias multimedia y los esquemas tipados.
+El diseño usa dos temas de lectura, con marfil y terracota en claro y ciruela, hueso y cobre en oscuro. Source Serif 4 compone títulos y prosa. Instrument Sans se usa en navegación e índices y Geist Mono marca fechas y tecnologías. La fotografía personal tiene un espacio pequeño y configurable. Las capturas y videos pertenecen al trabajo que explican.
+
+Astro genera páginas en español e inglés con HTML estático. El enlace ordinario funciona sin JavaScript. Las transiciones nativas, la preferencia de tema, la copia de código y los diagramas mejoran la experiencia en navegadores compatibles.

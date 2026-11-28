@@ -25,10 +25,19 @@ links:
 - name: proxima.pe
   url: https://proxima.pe/
 cover: proxima
+layout: feature
 ---
 
-En un comercio, una venta hecha por WhatsApp tiene consecuencias fuera del chat. Cambia el inventario, puede requerir un comprobante y afecta lo que se ofrece en la tienda online. PROXIMA reúne esos pasos en una sola operación.
+## Un inventario que cruza canales
 
-Mi foco como fundador está en preparar el lanzamiento y recorrer de punta a punta lo que vive un comercio: partir de su catálogo, vender por sus canales y mantener el control de lo que pasa después.
+En un comercio, una venta hecha por WhatsApp cambia lo que se puede vender en el local o mostrar en la tienda. PROXIMA conecta esos canales con una operación de catálogo, pedidos, stock y comprobantes electrónicos para Perú.
 
-[Explorar la tienda de demostración](https://214store.proxima.pe/)
+## Decisión de producto
+
+El recorrido parte del catálogo que ya tiene el comercio. La tienda, el punto de venta y WhatsApp presentan recorridos distintos, con el mismo inventario de referencia. Eso permite pensar una venta como una operación completa, desde la selección de productos hasta su comprobante.
+
+## Qué estoy preparando
+
+El foco del prelanzamiento está en recorrer ese flujo completo. Una parte del trabajo es distinguir lo que el canal puede mostrar de lo que ya quedó confirmado en el pedido. Describí el problema de la última unidad en [Una sola unidad, varios canales](/writing/shared-inventory/).
+
+[Ver 214store, tienda de demostración](https://214store.proxima.pe/)

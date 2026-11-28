@@ -1,0 +1,45 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { ui } from '../config/identity';
+import { href, slug, type Locale } from '../lib/content';
+import Media from './Media.astro';
+interface Props { entry: CollectionEntry<'projects'>; updates: CollectionEntry<'updates'>[]; lang: Locale }
+const { entry, updates, lang } = Astro.props;
+const { data } = entry;
+const t = ui[lang];
+const { Content } = await render(entry);
+const parent = data.group === 'lab' ? 'lab' : 'projects';
+const primaryMedia = data.layout === 'split' ? data.media[0] ?? data.cover : data.cover;
+const gallery = data.media.filter((id) => id !== primaryMedia);
+const recent = updates.find((entryUpdate) => entryUpdate.data.project === slug(entry));
+---
+<article class:list={['project-case', `case-${data.layout}`]}>
+  <header class="page-title case-title">
+    <a class="back quiet-link" href={href(lang, parent)}><span aria-hidden="true">←</span> {t.nav[parent]}</a>
+    <p class="meta project-kicker">{data.category} <span aria-hidden="true">·</span> {t.status[data.status]}</p>
+    <h1>{data.title}</h1>
+    <p class="page-deck">{data.description}</p>
+    {data.links.length > 0 && <div class="detail-links">
+      {data.links.map(({ name, url }) => <a class="quiet-link" href={url}>{name} <span aria-hidden="true">↗</span></a>)}
+    </div>}
+  </header>
+  <div class="case-grid">
+    <div class="case-narrative prose"><Content /></div>
+    {primaryMedia && <div class="case-media"><Media id={primaryMedia} lang={lang} caption priority={data.layout === 'feature'} /></div>}
+    <aside class="tech-aside">
+      <h2>{t.stack}</h2>
+      <ul class="clean tags">{data.stack.map((tag) => <li>{tag}</li>)}</ul>
+      {recent && <a class="quiet-link" href={`${href(lang, 'changelog')}#${slug(recent)}`}>{t.nav.changelog} <span aria-hidden="true">↗</span></a>}
+    </aside>
+  </div>
+  <section class="architecture">
+    <h2>{t.architecture}</h2>
+    <dl>
+      {data.architecture.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+    </dl>
+  </section>
+  {gallery.length > 0 && <section class="project-gallery">
+    <h2>{t.footage}</h2>
+    <div class="gallery">{gallery.map((id) => <Media id={id} lang={lang} caption />)}</div>
+  </section>}
+</article>

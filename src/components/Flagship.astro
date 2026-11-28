@@ -3,17 +3,16 @@ import type { CollectionEntry } from 'astro:content';
 import { ui } from '../config/identity';
 import { href, entryPath, type Locale } from '../lib/content';
 import Media from './Media.astro';
-interface Props { project: CollectionEntry<'projects'>; lang: Locale }
-const { project, lang } = Astro.props;
+const { project, lang } = Astro.props as { project: CollectionEntry<'projects'>; lang: Locale };
 const { data } = project;
 const t = ui[lang];
 ---
 <a class="flagship" href={href(lang, entryPath(project))}>
   <div class="flagship-copy">
-    <div class="eyebrow">{t.featured} <span class="dot"></span> {t.status[data.status]}</div>
-    <h2>{data.title}</h2>
+    <p class="meta project-kicker">{data.category} <span aria-hidden="true">·</span> {t.status[data.status]}</p>
+    <h3>{data.title}</h3>
     <p>{data.description}</p>
-    <span class="project-cta">{t.project} <span aria-hidden="true">↗</span></span>
+    <span class="flagship-link">{t.project} <span aria-hidden="true">↗</span></span>
   </div>
-  {data.cover && <div class="flagship-art"><Media id={data.cover} lang={lang} /></div>}
+  {data.cover && <div class="flagship-art"><Media id={data.cover} lang={lang} priority /></div>}
 </a>

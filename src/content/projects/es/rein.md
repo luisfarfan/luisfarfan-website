@@ -24,8 +24,13 @@ media: []
 links:
 - name: GitHub
   url: https://github.com/luisfarfan/rein-agentic-kit
+layout: essay
 ---
 
-REIN parte de una pregunta práctica: ¿qué evidencia necesito antes de aceptar un cambio escrito con un agente? El repositorio muestra distintos recorridos según el alcance y ejemplos para probar los controles por separado.
+## Una decisión de ingeniería que se puede revisar
 
-El flujo funciona con Claude Code y Codex. La documentación distingue la ejecución local de los casos donde conviene coordinar workers de Orca.
+REIN parte de una pregunta: ¿qué evidencia necesito antes de aceptar un cambio escrito con un agente? Empieza en la misma sesión de Claude Code o Codex. Orca entra cuando hay varias tareas que realmente necesitan coordinación.
+
+## La escala del cambio dicta las comprobaciones
+
+Un ajuste localizado puede comprobarse con el diff y una prueba. Un cambio que cruza componentes puede necesitar una segunda lectura de los supuestos. El repositorio incluye ejemplos de cómo aplicar diferentes controles. La nota [Qué hace verificable a un cambio de código](/writing/verifiable-code-changes/) explica el criterio detrás de esas decisiones.

@@ -6,6 +6,7 @@ import { SITE_URL } from './src/config/origin.mjs';
 export default defineConfig({
   site: SITE_URL,
   output: 'static',
+  markdown: { shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } } },
   trailingSlash: 'always',
   integrations: [sitemap({
     filter: (url) => !/\/(404(?:\.html)?|blog)(\/|$)/.test(new URL(url).pathname),

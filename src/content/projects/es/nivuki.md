@@ -24,8 +24,13 @@ media:
 - nivuki-demo
 links: []
 cover: nivuki
+layout: split
 ---
 
-La escena de NIVUKI WORLDS transcurre en La Brasita, un puesto virtual de anticuchos. Vivi prepara los pedidos, la cola avanza y el lugar sigue activo entre intervenciones. El formato vertical está pensado para verse en directo.
+## Diseñar una escena que siga viva
 
-El video muestra el prototipo de NIVUKI WORLDS. Little Burger Club es una exploración aparte, con su propia simulación nativa.
+NIVUKI WORLDS transcurre en La Brasita, un puesto virtual de anticuchos. Vivi prepara los pedidos, la cola avanza y el lugar sigue activo entre intervenciones. La escena vertical le da espacio al puesto y a lo que ocurre en primer plano.
+
+## Separar el mundo de los eventos del directo
+
+La simulación necesita seguir funcionando entre pedidos y reacciones. En la demo, esos eventos son locales. Los adaptadores de plataformas quedan como trabajo futuro. El video muestra NIVUKI WORLDS. Little Burger Club es una línea aparte, con su propia simulación nativa en Godot.

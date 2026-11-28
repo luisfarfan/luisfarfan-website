@@ -2,16 +2,15 @@
 import type { CollectionEntry } from 'astro:content';
 import { ui } from '../config/identity';
 import { href, entryPath, type Locale } from '../lib/content';
-interface Props { projects: CollectionEntry<'projects'>[]; lang: Locale }
-const { projects, lang } = Astro.props;
+interface Props { projects: CollectionEntry<'projects'>[]; lang: Locale; compact?: boolean }
+const { projects, lang, compact = false } = Astro.props;
 ---
-<ul class="project-list clean">
-  {projects.map((project) => <li>
+<ul class:list={['project-list clean', { compact }]}>
+  {projects.map(({ data, ...project }) => <li>
     <a class="catalog-row" href={href(lang, entryPath(project))}>
-      <div><span class="eyebrow">{project.data.category}</span><h3>{project.data.title}</h3></div>
-      <p>{project.data.description}</p>
-      <span class="row-state">{ui[lang].status[project.data.status]}</span>
-      <span class="row-arrow" aria-hidden="true">↗</span>
+      <span class="project-row-title">{data.title}<span class="row-arrow" aria-hidden="true">↗</span></span>
+      <p>{data.description}</p>
+      <span class="meta row-state">{ui[lang].status[data.status]}</span>
     </a>
   </li>)}
 </ul>

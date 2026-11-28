@@ -1,15 +1,18 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { dateLabel, href, entryPath, type Locale } from '../lib/content';
-interface Props { entries: CollectionEntry<'writing'>[]; lang: Locale }
-const { entries, lang } = Astro.props;
+import { dateLabel, href, entryPath, readingMinutes, type Locale } from '../lib/content';
+import { ui } from '../config/identity';
+interface Props { entries: CollectionEntry<'writing'>[]; lang: Locale; compact?: boolean }
+const { entries, lang, compact = false } = Astro.props;
 ---
-<ul class="entry-list clean">
+<ul class:list={['entry-list clean', { compact }]}>
   {entries.map((entry) => <li>
     <a href={href(lang, entryPath(entry))}>
-      <time class="eyebrow" datetime={entry.data.date.toISOString().slice(0, 10)}>{dateLabel(entry.data.date, lang)}</time>
-      <div><h3>{entry.data.title}</h3><p>{entry.data.description}</p></div>
-      <span class="row-arrow" aria-hidden="true">↗</span>
+      <div><h3>{entry.data.title}</h3>{!compact && <p>{entry.data.description}</p>}</div>
+      <div class="entry-date meta">
+        <time datetime={entry.data.date.toISOString().slice(0, 10)}>{dateLabel(entry.data.date, lang)}</time>
+        {!compact && <span>{readingMinutes(entry.body)} {ui[lang].readingTime}</span>}
+      </div>
     </a>
   </li>)}
 </ul>

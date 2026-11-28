@@ -25,10 +25,19 @@ links:
 - name: proxima.pe
   url: https://proxima.pe/
 cover: proxima
+layout: feature
 ---
 
-A sale made on WhatsApp has consequences beyond the conversation. It changes inventory, may require an invoice, and affects what the storefront can offer. PROXIMA brings those steps together.
+## Inventory across sales channels
 
-My focus as founder is preparing for launch and walking through the full journey merchants face, from bringing a catalog to selling on their own channels and keeping track of what follows.
+A sale made on WhatsApp changes what a merchant can sell in person or list on the storefront. PROXIMA connects these channels to one operation for catalog, orders, inventory, and electronic invoicing in Peru.
 
-[Explore the demo storefront](https://214store.proxima.pe/)
+## A product decision
+
+The workflow starts with the catalog the merchant already has. The storefront, point of sale, and WhatsApp have different journeys and use the same inventory reference. This makes it possible to treat a sale as one operation, from product selection to the invoice.
+
+## What I’m working on
+
+The pre-launch focus is to walk through that full journey. Part of the work is distinguishing what a channel can display from what has already been confirmed in an order. I described the last-unit problem in [One unit, several sales channels](/en/writing/shared-inventory/).
+
+[Visit 214store, the demo storefront](https://214store.proxima.pe/)
