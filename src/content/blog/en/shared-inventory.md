@@ -4,11 +4,14 @@ title: "One unit, several sales channels"
 description: "Three cases for testing when stock is committed across a storefront, WhatsApp, and in-person sales."
 date: "2026-11-28"
 tags: ["commerce", "engineering", "architecture"]
+featured: true
+series: building-proxima
+projects: [proxima]
 ---
 
 In [PROXIMA](/en/projects/proxima/), different sales channels share inventory. That raises a design question you can ask without opening the code: if there is one unit left and two orders arrive almost together, which sale can be confirmed?
 
-This note uses examples to describe the problem. The code is illustrative.
+The SQL example models a single available unit. With multiple order lines, lock order also matters. PROXIMA’s backend tests check that reservations are released in warehouse and variant order, and that an order checks storefront visibility once for the entire batch.
 
 ## A read and a reservation are different operations
 

@@ -1,0 +1,16 @@
+---
+import type { Locale } from '../lib/content';
+const { lang } = Astro.props as { lang: Locale };
+const local = lang === 'es';
+---
+<div class="inventory-cover" aria-hidden="true">
+  <div class="cover-grid">
+    <span class="cover-channel">Web</span>
+    <span class="cover-channel">WhatsApp</span>
+    <span class="cover-channel">{local ? 'Local' : 'Store'}</span>
+    <span class="cover-wire"></span>
+    <span class="cover-wire"></span>
+    <span class="cover-wire"></span>
+    <div class="cover-stock"><span>{local ? 'Inventario compartido' : 'Shared inventory'}</span><strong>01</strong></div>
+  </div>
+</div>

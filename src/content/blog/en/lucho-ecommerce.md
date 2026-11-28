@@ -5,6 +5,9 @@ description: "An archive note on the project’s previous name and the product q
 date: "2026-04-25"
 tags: ["commerce", "product"]
 archive: true
+format: note
+series: building-proxima
+projects: [proxima]
 ---
 
 Lucho Ecommerce was the name I used to document the project in April 2026. The backend history records the rename to PROXIMA on April 29. This note provides context for anyone coming from an old link.

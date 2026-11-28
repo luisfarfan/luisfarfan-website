@@ -1,0 +1,181 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formats, series } from '../config/editorial';
+import { topics, type Topic } from '../config/topics';
+import { ui } from '../config/identity';
+import { dateLabel, entryPath, href, media, readingMinutes, slug, type Locale } from '../lib/content';
+import InventoryCover from './InventoryCover.astro';
+
+interface Props {
+  lang: Locale;
+  posts: CollectionEntry<'writing'>[];
+  updates: CollectionEntry<'updates'>[];
+  tag?: Topic;
+  archive: boolean;
+  collection?: keyof typeof series;
+}
+const { lang, posts, updates, tag, archive, collection } = Astro.props;
+const es = lang === 'es';
+const t = ui[lang];
+const featured = !archive && !tag && !collection ? posts.find(({ data }) => data.featured && !data.archive) : undefined;
+const inventoryCover = featured && slug(featured) === 'shared-inventory';
+const featuredImage = featured?.data.cover ? await media(featured.data.cover) : undefined;
+const articles = posts.filter(({ data }) => collection ? data.series === collection : tag ? data.tags.includes(tag) : !archive || data.archive);
+const activeTopics = [...new Set(posts.flatMap(({ data }) => data.tags))].sort((a, b) => topics[a][lang].localeCompare(topics[b][lang], lang));
+const items = [
+  ...articles.map((post) => ({
+    ...post.data,
+    url: href(lang, entryPath(post)),
+    minutes: readingMinutes(post.body),
+    search: [slug(post), ...post.data.repositories.map(({ name }) => name)].join(' '),
+  })),
+  ...(!archive && !tag && !collection ? updates : []).map((update) => ({
+    ...update.data,
+    url: `${href(lang, 'changelog')}#${slug(update)}`,
+    format: update.data.kind,
+    archive: false,
+    series: undefined,
+    tags: [] as Topic[],
+    minutes: undefined,
+    search: update.data.project,
+  })),
+].sort((a, b) => +b.date - +a.date);
+const years = archive ? [...new Set(items.map(({ date }) => date.getUTCFullYear()))] : [null];
+const kinds = [...new Set(items.map(({ format }) => format))];
+const collections = [...new Set(posts.flatMap(({ data }) => data.series ? [data.series] : []))];
+---
+<div class="journal-actions">
+  <a href={href(lang, 'writing')} aria-current={!tag && !archive && !collection ? 'page' : undefined}>{es ? 'Recientes' : 'Recent'}</a>
+  <a href={href(lang, 'writing/archive')} aria-current={archive ? 'page' : undefined}>{t.archive}</a>
+  <a class="journal-rss" href={`${href(lang)}rss.xml`} aria-label={t.rss}>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="19" r="1"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg> RSS
+  </a>
+</div>
+{featured && <section aria-labelledby="featured-heading">
+  <a class:list={['journal-feature', { 'has-cover': inventoryCover || featuredImage?.kind === 'image' }]} href={href(lang, entryPath(featured))}>
+    <div>
+      <p class="meta feature-kicker">{es ? 'Artículo destacado' : 'Featured article'}</p>
+      <h2 id="featured-heading">{featured.data.title}</h2>
+      <p>{featured.data.description}</p>
+      <span class="quiet-link">{es ? 'Leer artículo' : 'Read article'} <span aria-hidden="true">↗</span></span>
+    </div>
+    {inventoryCover ? <InventoryCover lang={lang} /> : featuredImage?.kind === 'image' && (
+      <img class="journal-feature-image" src={featuredImage.src} width={featuredImage.width} height={featuredImage.height} alt="" decoding="async" />
+    )}
+  </a>
+</section>}
+<div class="journal-grid" data-journal data-show-archive={archive || !!tag || !!collection ? 'true' : undefined} data-count={es ? 'Resultados' : 'Results'}>
+  <section class="journal-results" aria-labelledby="journal-results">
+    <h2 id="journal-results" class="journal-heading">{archive ? (es ? 'Por año' : 'By year') : (tag || collection) ? (es ? 'Publicaciones' : 'Posts') : t.newest}</h2>
+    <form class="journal-filters" data-filters hidden>
+      <label class="journal-search">
+        <span class="visually-hidden">{es ? 'Buscar publicaciones' : 'Search posts'}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+        <input type="search" name="q" placeholder={es ? 'Buscar publicaciones…' : 'Search posts…'} />
+      </label>
+      <label class="journal-select">
+        <span class="visually-hidden">{es ? 'Formato' : 'Format'}</span>
+        <select name="format">
+          <option value="">{es ? 'Todos los formatos' : 'All formats'}</option>
+          {kinds.map((kind) => <option value={kind}>{formats[kind][lang]}</option>)}
+        </select>
+      </label>
+      </form>
+    <p class="visually-hidden" role="status" data-search-status></p>
+    <p class="journal-empty" data-empty hidden>{es ? 'No hay publicaciones que coincidan.' : 'No matching posts.'}</p>
+    {years.map((year) => <div data-journal-group>
+      {year && <h3 class="archive-year">{year}</h3>}
+      <ul class="clean journal-list">
+        {items.filter(({ date }) => !year || date.getUTCFullYear() === year).map((item) => (
+          <li data-journal-item hidden={item.archive && !archive && !tag && !collection} data-archive={item.archive ? 'true' : undefined} data-format={item.format} data-search={`${item.title} ${item.description} ${item.tags.map((topic) => topics[topic][lang]).join(' ')} ${item.series ? series[item.series][lang] : ''} ${item.search ?? ''}`}>
+            <a href={item.url}>
+              <div>
+                <p class="meta entry-format">{formats[item.format][lang]}{item.archive && !archive && ` · ${t.archive}`}{item.series && ` · ${series[item.series][lang]}`}</p>
+                {year ? <h4>{item.title}</h4> : <h3>{item.title}</h3>}
+                <p class="journal-deck">{item.description}</p>
+              </div>
+              <div class="entry-date meta">
+                <time datetime={item.date.toISOString().slice(0, 10)}>{dateLabel(item.date, lang)}</time>
+                {item.minutes && <span>{item.minutes} {t.readingTime}</span>}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>)}
+  </section>
+  <aside class="journal-sidebar">
+    {collections.length > 0 && <nav aria-label={es ? 'Series editoriales' : 'Editorial series'}>
+      <h2>Series</h2>
+      <ul class="clean">
+        {collections.map((key) => <li>
+          <a href={href(lang, `writing/series/${key}`)} aria-current={collection === key ? 'page' : undefined}>{series[key][lang]} <span class="meta" aria-hidden="true">↗</span></a>
+        </li>)}
+      </ul>
+    </nav>}
+    <nav aria-label={t.topics}>
+      <h2>{t.topics}</h2>
+      <ul class="clean journal-topics">
+        {activeTopics.map((topic) => <li><a aria-current={topic === tag ? 'page' : undefined} href={href(lang, `writing/tags/${topic}`)}>{topics[topic][lang]}</a></li>)}
+      </ul>
+    </nav>
+  </aside>
+</div>
+<script>
+  const journal = document.querySelector<HTMLElement>('[data-journal]');
+  if (journal) {
+    const form = journal.querySelector<HTMLFormElement>('[data-filters]')!;
+    const input = form.elements.namedItem('q') as HTMLInputElement;
+    const format = form.elements.namedItem('format') as HTMLSelectElement;
+    const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+    const groups = [...journal.querySelectorAll<HTMLElement>('[data-journal-group]')].map((group) => ({
+      group,
+      items: [...group.querySelectorAll<HTMLElement>('[data-journal-item]')].map((item) => ({
+        item,
+        search: normalize(item.dataset.search ?? ''),
+      })),
+    }));
+    const empty = journal.querySelector<HTMLElement>('[data-empty]')!;
+    const status = journal.querySelector<HTMLElement>('[data-search-status]')!;
+
+    function filter() {
+      const terms = normalize(input.value).trim().split(/\s+/);
+      const includeArchive = !!(journal!.dataset.showArchive || input.value.trim() || format.value);
+      let count = 0;
+      for (const { group, items } of groups) {
+        const before = count;
+        for (const { item, search } of items) {
+          const visible = (includeArchive || !item.dataset.archive)
+            && terms.every((term) => search.includes(term))
+            && (!format.value || item.dataset.format === format.value);
+          item.hidden = !visible;
+          if (visible) count++;
+        }
+        group.hidden = before === count;
+      }
+      empty.hidden = count !== 0;
+      status.textContent = `${journal!.dataset.count}: ${count}`;
+    }
+
+    function sync() {
+      const params = new URLSearchParams(location.search);
+      input.value = params.get('q') ?? '';
+      format.value = params.get('format') ?? '';
+      filter();
+    }
+    function update() {
+      const url = new URL(location.href);
+      for (const field of [input, format]) {
+        if (field.value) url.searchParams.set(field.name, field.value);
+        else url.searchParams.delete(field.name);
+      }
+      history.replaceState(history.state, '', url);
+      filter();
+    }
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (event) => { event.preventDefault(); update(); });
+    window.addEventListener('popstate', sync);
+    form.hidden = false;
+    sync();
+  }
+</script>

@@ -2,7 +2,7 @@
 lang: en
 title: myDevDock
 order: 50
-status: released
+status: archived
 group: project
 featured: false
 category: Developer tools
@@ -35,3 +35,5 @@ myDevDock groups repositories you usually open together. A group saves a set of 
 ## Local discovery and repeatable commands
 
 The app detects repositories and monorepos in registered folders. It keeps discovery separate from the action of opening a group. The group works from the desktop or Raycast. [Grouping repositories in myDevDock](/en/writing/devhub-tauri/) goes into that decision.
+
+The public repository is archived on GitHub. Published versions are still available in the project history.

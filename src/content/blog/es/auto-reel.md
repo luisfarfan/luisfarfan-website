@@ -6,6 +6,7 @@ date: "2026-04-26"
 tags: ["architecture", "ai"]
 archive: true
 repositories: [{"name": "Auto-reel", "url": "https://github.com/luisfarfan/auto-reel"}]
+series: deep-dives
 ---
 
 Auto-reel extiende [MoneyPrinterV2](https://github.com/FujiwaraChoki/MoneyPrinterV2) con una interfaz web y un flujo de video que incluye Remotion. El repositorio muestra una separación entre preparar el material y renderizarlo.

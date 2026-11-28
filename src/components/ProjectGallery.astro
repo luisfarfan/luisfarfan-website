@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui } from '../config/identity';
+import { entryPath, href, media, slug, type Locale } from '../lib/content';
+import Media from './Media.astro';
+import ReinPreview from './ReinPreview.astro';
+const { projects, lang } = Astro.props as { projects: CollectionEntry<'projects'>[]; lang: Locale };
+const t = ui[lang];
+---
+<ul class="clean project-grid">
+  {projects.map(async (project) => {
+    const { data } = project;
+    const key = slug(project);
+    const clip = key === 'nivuki' && data.media[0] ? await media(data.media[0]) : undefined;
+    return <li>
+      <a href={href(lang, entryPath(project))} class:list={['project-preview', `preview-${key}`]}>
+        <div class="project-art">
+          {data.cover ? <Media id={data.cover} lang={lang} /> : key === 'rein' && <ReinPreview lang={lang} />}
+          {clip?.kind === 'video' && <video class="hover-clip" data-clip={clip.src} muted loop playsinline preload="none" aria-hidden="true" />}
+        </div>
+        <div class="project-summary">
+          <p class="meta">{data.category} · {t.status[data.status]}</p>
+          <h3>{data.title}<span aria-hidden="true">↗</span></h3>
+          <p>{data.description}</p>
+        </div>
+      </a>
+    </li>;
+  })}
+</ul>
+<script>
+  const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  for (const video of document.querySelectorAll<HTMLVideoElement>('[data-clip]')) {
+    const card = video.closest('a')!;
+    card.addEventListener('pointerenter', (event) => {
+      if (!motion.matches || event.pointerType === 'touch') return;
+      if (!video.src && video.dataset.clip) video.src = video.dataset.clip;
+      void video.play().catch(() => {});
+    });
+    const pause = () => { video.pause(); delete video.dataset.playing; };
+    card.addEventListener('pointerleave', pause);
+    motion.addEventListener('change', pause);
+    video.addEventListener('playing', () => { video.dataset.playing = ''; });
+  }
+</script>

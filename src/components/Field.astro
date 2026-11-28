@@ -1,0 +1,30 @@
+<div class="field" data-field aria-hidden="true"></div>
+
+<script>
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  for (const field of document.querySelectorAll<HTMLElement>('[data-field]')) {
+    const surface = field.parentElement!;
+    let frame = 0;
+    let point: PointerEvent;
+    surface.addEventListener('pointermove', (event) => {
+      if (!enabled.matches || event.pointerType === 'touch') return;
+      point = event;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        const rect = field.getBoundingClientRect();
+        field.style.setProperty('--x', `${point.clientX - rect.left}px`);
+        field.style.setProperty('--y', `${point.clientY - rect.top}px`);
+        field.dataset.active = '';
+        frame = 0;
+      });
+    }, { passive: true });
+
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      delete field.dataset.active;
+    }
+    surface.addEventListener('pointerleave', reset);
+    enabled.addEventListener('change', reset);
+  }
+</script>

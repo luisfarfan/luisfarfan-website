@@ -4,6 +4,9 @@ title: "Qué hace verificable a un cambio de código"
 description: "Tres preguntas para revisar el trabajo que produce un agente antes de integrarlo."
 date: "2026-11-28"
 tags: [ai, engineering, developer-tools]
+format: note
+series: agentic-engineering
+projects: [rein]
 ---
 
 Cuando un agente propone un cambio, el diff es el comienzo de la revisión. Hace falta saber qué se comprobó, con qué evidencia y qué quedó abierto. Esa distinción es el punto de partida de [REIN](/projects/rein/).

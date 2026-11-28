@@ -1,9 +1,12 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import { identity, ui } from '../config/identity';
-import { dateLabel, href, readingMinutes, type Locale } from '../lib/content';
+import { dateLabel, href, slug, readingMinutes, type Locale } from '../lib/content';
 import EntryList from './EntryList.astro';
 import Media from './Media.astro';
+import InventoryDemo from './InventoryDemo.astro';
+import InventoryCover from './InventoryCover.astro';
+import { formats, series } from '../config/editorial';
 import TopicLinks from './TopicLinks.astro';
 
 interface Props { entry: CollectionEntry<'writing'>; writing: CollectionEntry<'writing'>[]; lang: Locale }
@@ -11,16 +14,21 @@ const { entry, writing, lang } = Astro.props;
 const { data } = entry;
 const t = ui[lang];
 const { Content, headings } = await render(entry);
+const inventory = slug(entry) === 'shared-inventory';
 const outline = headings.filter(({ depth }) => depth === 2 || depth === 3);
+if (inventory) outline.push({ depth: 2, slug: 'inventory-example', text: lang === 'es' ? 'Prueba con la última unidad' : 'Try the last unit' });
 const related = writing
   .filter((candidate) => candidate.id !== entry.id && candidate.data.tags.some((tag) => data.tags.includes(tag)))
   .sort((a, b) => Number(a.data.archive) - Number(b.data.archive)
+    || Number(b.data.series === data.series && !!data.series) - Number(a.data.series === data.series && !!data.series)
     || b.data.tags.filter((tag) => data.tags.includes(tag)).length - a.data.tags.filter((tag) => data.tags.includes(tag)).length)
   .slice(0, 3);
 ---
 <article class="article">
+  <div class="reading-progress" data-reading-progress aria-hidden="true" hidden></div>
   <header class="article-header">
     <a class="back quiet-link" href={href(lang, 'writing')}><span aria-hidden="true">←</span> {t.nav.writing}</a>
+    <p class="meta entry-format">{formats[data.format][lang]}{data.series && <> · <a class="text-link" href={href(lang, `writing/series/${data.series}`)}>{series[data.series][lang]}</a></>}</p>
     <h1>{data.title}</h1>
     <p class="page-deck">{data.description}</p>
     <div class="byline">
@@ -30,6 +38,7 @@ const related = writing
       {data.archive && <span class="archive-label">{t.archive}</span>}
     </div>
     <TopicLinks lang={lang} items={data.tags} />
+    {inventory ? <InventoryCover lang={lang} /> : data.cover && <Media id={data.cover} lang={lang} caption />}
   </header>
   <div class="article-grid">
     {outline.filter(({ depth }) => depth === 2).length >= 3 && <aside class="toc">
@@ -45,10 +54,11 @@ const related = writing
     <div class="article-content">
       <div class="prose article-prose" data-article-content
         data-copy={t.copy} data-copied={t.copied} data-copy-error={t.copyError}
-        data-diagram-source={t.diagramSource} data-wide-table={t.wideTable}>
+        data-diagram-source={t.diagramSource} data-diagram-scroll={lang === 'es' ? 'Desplaza para ver el diagrama completo' : 'Scroll to see the full diagram'} data-wide-table={t.wideTable}>
         {data.archive && <p class="archive-note">{t.archiveNotice}</p>}
         <Content />
-        {data.media.map((id) => <Media id={id} lang={lang} caption />)}
+        {inventory && <InventoryDemo lang={lang} />}
+        {data.media.filter((id) => id !== data.cover).map((id) => <Media id={id} lang={lang} caption />)}
       </div>
       {data.repositories.length > 0 && <div class="detail-links">
         {data.repositories.map(({ name, url }) => <a class="quiet-link" href={url}>{name} <span aria-hidden="true">↗</span></a>)}
@@ -65,6 +75,34 @@ const related = writing
     const outline = document.querySelector<HTMLDetailsElement>('.toc details');
     if (outline && matchMedia('(max-width: 43rem)').matches) outline.open = false;
     const labels = article.dataset;
+    const progress = document.querySelector<HTMLElement>('[data-reading-progress]')!;
+    const headings = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')].flatMap((link) => {
+      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      return heading ? [{ link, heading }] : [];
+    });
+    let current: HTMLAnchorElement | undefined;
+    let frame = 0;
+    function measure() {
+      frame = 0;
+      const bounds = article!.getBoundingClientRect();
+      const travel = Math.max(bounds.height - innerHeight * .65, 1);
+      const amount = Math.min(1, Math.max(0, (innerHeight * .2 - bounds.top) / travel));
+      progress.style.setProperty('--progress', String(amount));
+      const active = headings.findLast(({ heading }) => heading.getBoundingClientRect().top <= innerHeight * .27)?.link;
+      if (active !== current) {
+        current?.removeAttribute('aria-current');
+        active?.setAttribute('aria-current', 'location');
+        current = active;
+      }
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    new ResizeObserver(schedule).observe(article);
+    progress.hidden = false;
+    schedule();
     const snippets = article.querySelectorAll<HTMLPreElement>('pre:not([data-language="mermaid"])');
     for (const pre of snippets) {
       const code = pre.querySelector('code');
@@ -90,7 +128,8 @@ const related = writing
         } catch {
           status.textContent = labels.copyError ?? '';
         }
-        reset = setTimeout(() => { status.textContent = ''; }, 2400);
+        figure.dataset.feedback = status.textContent;
+        reset = setTimeout(() => { status.textContent = ''; delete figure.dataset.feedback; }, 2400);
       });
       pre.before(figure);
       toolbar.append(language, status, button);
@@ -109,7 +148,12 @@ const related = writing
     }
     const diagrams = Array.from(article.querySelectorAll<HTMLPreElement>('pre[data-language="mermaid"]'));
     if (diagrams.length) {
-      void import('../lib/diagrams').then(({ setupDiagrams }) => setupDiagrams(diagrams, labels.diagramSource ?? 'Mermaid')).catch(() => {});
+      const near = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        near.disconnect();
+        void import('../lib/diagrams').then(({ setupDiagrams }) => setupDiagrams(diagrams, labels.diagramSource ?? 'Mermaid', labels.diagramScroll ?? 'Scroll to see the full diagram')).catch(() => {});
+      }, { rootMargin: '600px' });
+      diagrams.forEach((diagram) => near.observe(diagram));
     }
   }
 </script>

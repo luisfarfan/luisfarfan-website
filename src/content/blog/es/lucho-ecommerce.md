@@ -5,6 +5,9 @@ description: "Una nota de archivo sobre el nombre anterior del proyecto y la pre
 date: "2026-04-25"
 tags: ["commerce", "product"]
 archive: true
+format: note
+series: building-proxima
+projects: [proxima]
 ---
 
 Lucho Ecommerce era el nombre con el que documentaba el proyecto en abril de 2026. El historial del backend registra el cambio de nombre a PROXIMA el 29 de abril. Esta nota conserva esa referencia para quienes llegan desde enlaces antiguos.

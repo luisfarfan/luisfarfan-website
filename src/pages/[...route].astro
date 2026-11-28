@@ -1,13 +1,15 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { identity, ui } from '../config/identity';
+import { series } from '../config/editorial';
 import { topics, type Topic } from '../config/topics';
 import Site from '../layouts/Site.astro';
 import Home from '../components/Home.astro';
 import Flagship from '../components/Flagship.astro';
 import ProjectList from '../components/ProjectList.astro';
-import EntryList from '../components/EntryList.astro';
-import TopicLinks from '../components/TopicLinks.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
+import Journal from '../components/Journal.astro';
+import Field from '../components/Field.astro';
 import Article from '../components/Article.astro';
 import ProjectCase from '../components/ProjectCase.astro';
 import { content, dateLabel, entryPath, href, locales, media, sections, slug, view, type Locale, type Section } from '../lib/content';
@@ -18,6 +20,8 @@ interface Props {
   section?: Section;
   entry?: CollectionEntry<'projects' | 'writing'>;
   tag?: Topic;
+  archive?: boolean;
+  collection?: keyof typeof series;
   alternate: boolean;
 }
 
@@ -25,12 +29,23 @@ export async function getStaticPaths() {
   const [projects, writing] = await Promise.all([getCollection('projects'), getCollection('writing')]);
   const entries = [...projects, ...writing];
   const translations = new Set(entries.map((entry) => `${entry.data.lang}/${entryPath(entry)}`));
+  const editorialSeries = (lang: Locale) => new Set(writing.flatMap(({ data }) => data.lang === lang && data.series ? [data.series] : []));
   const tags = (lang: Locale) => new Set(writing.filter(({ data }) => data.lang === lang).flatMap(({ data }) => data.tags));
   return [
     ...locales.flatMap((lang) => ['', ...sections].map((path) => ({
       params: { route: href(lang, path).slice(1, -1) || undefined },
       props: { lang, path, section: path || undefined, alternate: true },
     }))),
+    ...locales.map((lang) => ({
+      params: { route: href(lang, 'writing/archive').slice(1, -1) },
+      props: { lang, path: 'writing/archive', section: 'writing', archive: true, alternate: true },
+    })),
+    ...locales.flatMap((lang) => [...editorialSeries(lang)].map((collection) => {
+      const path = `writing/series/${collection}`;
+      return { params: { route: href(lang, path).slice(1, -1) }, props: {
+        lang, path, collection, section: 'writing', alternate: editorialSeries(lang === 'es' ? 'en' : 'es').has(collection),
+      } };
+    })),
     ...entries.map((entry) => {
       const lang = entry.data.lang;
       const path = entryPath(entry);
@@ -47,7 +62,7 @@ export async function getStaticPaths() {
   ];
 }
 
-const { lang, path, section, entry, tag, alternate } = Astro.props as Props;
+const { lang, path, section, entry, tag, archive = false, collection, alternate } = Astro.props as Props;
 const t = ui[lang];
 const editorial = entry ? undefined : await view(lang, section ?? 'home');
 const Content = editorial ? (await render(editorial)).Content : undefined;
@@ -57,16 +72,16 @@ const project = entry?.collection === 'projects' ? entry : undefined;
 const { projects, writing, updates } = await content(lang);
 const lookup = new Map(projects.map((candidate) => [slug(candidate), candidate]));
 const flagship = projects.find(({ data }) => data.featured);
-const coverId = project?.data.cover ?? article?.data.media[0];
+const coverId = project?.data.cover ?? article?.data.cover ?? article?.data.media[0];
 const cover = coverId ? await media(coverId) : undefined;
 const ogImage = cover?.kind === 'image' && cover.width >= 600
   ? { ...cover, alt: cover.alt[lang] } : undefined;
 const curatedProjects = projects.filter(({ data }) => data.group === 'project' && !data.featured);
 const labProjects = projects.filter(({ data }) => data.group === 'lab' || ['open-source', 'pre-alpha', 'prototype', 'experimental'].includes(data.status));
-const activeTopics = [...new Set(writing.flatMap(({ data }) => data.tags))];
-const writingList = tag ? writing.filter(({ data }) => data.tags.includes(tag)) : writing;
-const title = tag ? topics[tag][lang] : page.data.title;
-const description = tag ? `${t.nav.writing} · ${topics[tag][lang]}` : page.data.description;
+const labVisual = labProjects.filter((candidate) => candidate.data.cover || slug(candidate) === 'rein');
+const labIndex = labProjects.filter((candidate) => !labVisual.includes(candidate));
+const title = archive ? (lang === 'es' ? 'Archivo de la bitácora' : 'Journal archive') : collection ? series[collection][lang] : tag ? topics[tag][lang] : page.data.title;
+const description = archive ? (lang === 'es' ? 'Publicaciones históricas, organizadas por año.' : 'Older posts, organized by year.') : collection ? `${t.nav.writing} · ${series[collection][lang]}` : tag ? `${t.nav.writing} · ${topics[tag][lang]}` : page.data.description;
 ---
 <Site lang={lang} path={path} section={project?.data.group === 'lab' ? 'lab' : section} title={title}
   description={description} alternate={alternate} date={article?.data.date} image={ogImage}
@@ -74,38 +89,30 @@ const description = tag ? `${t.nav.writing} · ${topics[tag][lang]}` : page.data
   kind={project ? 'CreativeWork' : article ? 'Article' : section === 'about' ? 'AboutPage' : undefined}>
   {!path ? <Home lang={lang} /> : (
     <div class:list={['shell interior', { 'writing-index': section === 'writing' && !entry, 'simple-page': section && ['now','about','contact','changelog'].includes(section) }]}>
-      {project ? <ProjectCase entry={project} updates={updates} lang={lang} /> : article ? (
+      {project ? <ProjectCase entry={project} updates={updates} writing={writing} lang={lang} /> : article ? (
         <Article entry={article} writing={writing} lang={lang} />
       ) : (
         <>
-          <header class="page-title">
-            {tag && <a class="back quiet-link" href={href(lang, 'writing')}><span aria-hidden="true">←</span> {t.nav.writing}</a>}
+          <header class:list={['page-title', { 'lab-heading': section === 'lab' }]} >
+            {section === 'lab' && <Field />}
+            {(tag || collection) && <a class="back quiet-link" href={href(lang, 'writing')}><span aria-hidden="true">←</span> {t.nav.writing}</a>}
             <h1>{title}</h1>
-            {!tag && <p class="page-deck">{description}</p>}
+            {!tag && !collection && <p class="page-deck">{description}</p>}
             {editorial?.data.date && <p class="meta date-stamp">{t.current} <time datetime={editorial.data.date.toISOString().slice(0, 10)}>{dateLabel(editorial.data.date, lang)}</time></p>}
           </header>
           {section === 'projects' ? (
             <>
               {flagship && <Flagship project={flagship} lang={lang} />}
-              <section class="inner-section"><h2>{t.otherWork}</h2><ProjectList projects={curatedProjects} lang={lang} /></section>
+              <section class="inner-section"><h2>{t.otherWork}</h2><ProjectGallery projects={curatedProjects} lang={lang} /></section>
             </>
           ) : section === 'lab' ? (
-            <section><h2 class="visually-hidden">{t.allProjects}</h2><ProjectList projects={labProjects} lang={lang} /></section>
+            <section>
+              <h2 class="visually-hidden">{t.allProjects}</h2>
+              <ProjectGallery projects={labVisual} lang={lang} />
+              {labIndex.length > 0 && <ProjectList projects={labIndex} lang={lang} />}
+            </section>
           ) : section === 'writing' ? (
-            <>
-              <div class="index-controls">
-                <TopicLinks lang={lang} items={activeTopics} current={tag} />
-                <a class="quiet-link" href={`${href(lang)}rss.xml`}>RSS</a>
-              </div>
-              {writingList.some(({ data }) => !data.archive) && <section>
-                <h2 class="list-heading">{t.newest}</h2>
-                <EntryList entries={writingList.filter(({ data }) => !data.archive)} lang={lang} />
-              </section>}
-              {writingList.some(({ data }) => data.archive) && <section class="inner-section">
-                <h2 class="list-heading">{t.archive}</h2>
-                <EntryList entries={writingList.filter(({ data }) => data.archive)} lang={lang} />
-              </section>}
-            </>
+            <Journal lang={lang} posts={writing} updates={updates} tag={tag} archive={archive} collection={collection} />
           ) : section === 'changelog' ? (
             <ol class="timeline clean">
               {updates.map(async (update) => {

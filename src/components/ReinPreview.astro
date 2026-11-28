@@ -1,0 +1,19 @@
+---
+import type { Locale } from '../lib/content';
+const { lang, caption = false } = Astro.props as { lang: Locale; caption?: boolean };
+const source = 'https://github.com/luisfarfan/rein-agentic-kit/blob/1406c03bab627ff7a5ba8e07dc64c144048189ae/flow.config.json';
+---
+<figure class="rein-preview">
+  <div class="rein-console">
+    <p class="rein-filename"><span aria-hidden="true">{'{}'}</span> flow.config.json</p>
+    <pre><code><span>"commands"</span>: {'{'}
+  <span>"test"</span>: "python3 -m unittest discover -s tests -q",
+  <span>"testOne"</span>: "python3 -m unittest {'{target}'}"
+{'}'},
+<span>"plan"</span>: {'{'}
+  <span>"source"</span>: "tasks-md",
+  <span>"path"</span>: "tasks.md"
+{'}'}</code></pre>
+  </div>
+  {caption && <figcaption><a class="text-link" href={source}>{lang === 'es' ? 'Extracto de la configuración en GitHub' : 'Configuration excerpt on GitHub'} ↗</a></figcaption>}
+</figure>

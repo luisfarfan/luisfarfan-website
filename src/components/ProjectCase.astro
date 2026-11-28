@@ -1,19 +1,23 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import { ui } from '../config/identity';
-import { href, slug, type Locale } from '../lib/content';
+import { dateLabel, href, slug, type Locale } from '../lib/content';
 import Media from './Media.astro';
-interface Props { entry: CollectionEntry<'projects'>; updates: CollectionEntry<'updates'>[]; lang: Locale }
-const { entry, updates, lang } = Astro.props;
+import EntryList from './EntryList.astro';
+import ReinPreview from './ReinPreview.astro';
+interface Props { entry: CollectionEntry<'projects'>; updates: CollectionEntry<'updates'>[]; writing: CollectionEntry<'writing'>[]; lang: Locale }
+const { entry, updates, writing, lang } = Astro.props;
 const { data } = entry;
 const t = ui[lang];
 const { Content } = await render(entry);
 const parent = data.group === 'lab' ? 'lab' : 'projects';
 const primaryMedia = data.layout === 'split' ? data.media[0] ?? data.cover : data.cover;
 const gallery = data.media.filter((id) => id !== primaryMedia);
-const recent = updates.find((entryUpdate) => entryUpdate.data.project === slug(entry));
+const key = slug(entry);
+const releases = updates.filter((update) => update.data.project === key);
+const related = writing.filter((post) => post.data.projects.includes(key));
 ---
-<article class:list={['project-case', `case-${data.layout}`]}>
+<article class:list={['project-case', `case-${data.layout}`, `case-${key}`]}>
   <header class="page-title case-title">
     <a class="back quiet-link" href={href(lang, parent)}><span aria-hidden="true">←</span> {t.nav[parent]}</a>
     <p class="meta project-kicker">{data.category} <span aria-hidden="true">·</span> {t.status[data.status]}</p>
@@ -25,11 +29,10 @@ const recent = updates.find((entryUpdate) => entryUpdate.data.project === slug(e
   </header>
   <div class="case-grid">
     <div class="case-narrative prose"><Content /></div>
-    {primaryMedia && <div class="case-media"><Media id={primaryMedia} lang={lang} caption priority={data.layout === 'feature'} /></div>}
+    {primaryMedia ? <div class="case-media"><Media id={primaryMedia} lang={lang} caption priority={data.layout === 'feature'} /></div> : key === 'rein' && <div class="case-media"><ReinPreview lang={lang} caption /></div>}
     <aside class="tech-aside">
       <h2>{t.stack}</h2>
       <ul class="clean tags">{data.stack.map((tag) => <li>{tag}</li>)}</ul>
-      {recent && <a class="quiet-link" href={`${href(lang, 'changelog')}#${slug(recent)}`}>{t.nav.changelog} <span aria-hidden="true">↗</span></a>}
     </aside>
   </div>
   <section class="architecture">
@@ -41,5 +44,20 @@ const recent = updates.find((entryUpdate) => entryUpdate.data.project === slug(e
   {gallery.length > 0 && <section class="project-gallery">
     <h2>{t.footage}</h2>
     <div class="gallery">{gallery.map((id) => <Media id={id} lang={lang} caption />)}</div>
+  </section>}
+  {releases.length > 0 && <section class="inner-section">
+    <h2>{t.recentUpdates}</h2>
+    <ul class="clean home-updates case-updates">
+      {releases.map((update) => <li>
+        <a href={`${href(lang, 'changelog')}#${slug(update)}`}>
+          <time class="meta" datetime={update.data.date.toISOString().slice(0, 10)}>{dateLabel(update.data.date, lang)} · {t.kind[update.data.kind]}</time>
+          {update.data.title} <span aria-hidden="true">↗</span>
+        </a>
+      </li>)}
+    </ul>
+  </section>}
+  {related.length > 0 && <section class="related">
+    <h2>{t.related}</h2>
+    <EntryList entries={related} lang={lang} />
   </section>}
 </article>

@@ -4,11 +4,14 @@ title: "Una sola unidad, varios canales"
 description: "Tres casos para comprobar cuándo se compromete el stock si un comercio vende por web, WhatsApp y en el local."
 date: "2026-11-28"
 tags: ["commerce", "engineering", "architecture"]
+featured: true
+series: building-proxima
+projects: [proxima]
 ---
 
 En [PROXIMA](/projects/proxima/), distintos canales comparten inventario. Eso plantea una pregunta de diseño que se puede hacer sin abrir el código: si queda una unidad y llegan dos pedidos casi al mismo tiempo, ¿cuál puede confirmar la venta?
 
-Los ejemplos de esta nota describen el problema. El código es ilustrativo.
+El ejemplo SQL ilustra una única unidad disponible. En un pedido con varias líneas también importa el orden en que se toman los bloqueos. Las pruebas del backend de PROXIMA comprueban que las reservas se recorren por depósito y variante al liberarlas, y que el pedido comprueba la visibilidad del catálogo una vez para el lote completo.
 
 ## Una lectura y una reserva son operaciones distintas
 

@@ -1,10 +1,11 @@
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { topics, type Topic } from './config/topics';
+import { series } from './config/editorial';
 import { z } from 'astro/zod';
 
 const locale = z.enum(['es', 'en']);
-const status = z.enum(['launch', 'experimental', 'prototype', 'pre-alpha', 'open-source', 'released']);
+const status = z.enum(['launch', 'experimental', 'prototype', 'pre-alpha', 'open-source', 'released', 'archived']);
 const title = z.object({ title: z.string(), description: z.string() });
 const link = z.object({ name: z.string(), url: z.url() });
 const mediaId = z.string().regex(/^[a-z0-9-]+$/);
@@ -27,7 +28,11 @@ export const collections = {
     loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
     schema: title.extend({
       lang: locale, date: z.coerce.date(), tags: z.array(z.enum(Object.keys(topics) as [Topic, ...Topic[]])).min(1),
-      media: z.array(mediaId).default([]),
+      cover: mediaId.optional(), media: z.array(mediaId).default([]),
+      featured: z.boolean().default(false),
+      format: z.enum(['article', 'note', 'tutorial', 'experiment']).default('article'),
+      series: z.enum(Object.keys(series) as [keyof typeof series, ...(keyof typeof series)[]]).optional(),
+      projects: z.array(z.string()).default([]),
       archive: z.boolean().default(false), repositories: z.array(link).default([]),
     }),
   }),

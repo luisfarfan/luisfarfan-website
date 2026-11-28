@@ -5,6 +5,7 @@ description: "What changes when the invitation, score, and standings belong to t
 date: "2026-04-18"
 tags: ["product", "architecture"]
 archive: true
+format: experiment
 ---
 
 FuZo explored a problem in amateur football: the invitation might stay in one group chat and the score in another. Anyone looking back on a season has to reconstruct the matches before they can add anything up.

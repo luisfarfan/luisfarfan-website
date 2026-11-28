@@ -1,5 +1,5 @@
 ---
 lang: "en"
-title: "Writing"
+title: "Engineering journal"
 description: "Notes on engineering, artificial intelligence, and building products."
 ---

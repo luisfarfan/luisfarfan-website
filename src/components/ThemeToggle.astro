@@ -18,16 +18,20 @@ const { lang } = Astro.props as { lang: Locale };
   function applyTheme(theme: 'dark' | 'light') {
     root.dataset.theme = theme;
     toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1b1b20' : '#f9f8f5');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#16151d' : '#f7f7fa');
   }
   if (toggle) {
     applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
     toggle.hidden = false;
     toggle.addEventListener('click', () => {
-      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      const theme = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
       try { localStorage.setItem('lf-theme', theme); } catch { /* Session-only preference. */ }
-      applyTheme(theme);
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (motion && document.startViewTransition) {
+        toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+        document.startViewTransition(() => applyTheme(theme));
+      } else applyTheme(theme);
+      if (motion) {
         const icon = toggle.querySelector(theme === 'dark' ? '.theme-sun' : '.theme-moon');
         if (icon) void import('motion/mini').then(({ animate }) => {
           animate(icon, { opacity: [.45, 1], transform: ['rotate(-12deg)', 'rotate(0deg)'] }, { duration: .19 });

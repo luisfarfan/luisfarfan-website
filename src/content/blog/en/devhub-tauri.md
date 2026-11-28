@@ -7,6 +7,8 @@ tags: ["engineering", "developer-tools"]
 archive: true
 repositories: [{"name": "myDevDock", "url": "https://github.com/luisfarfan/my-dev-dock"}]
 media: ["my-dev-dock"]
+series: open-source
+projects: [my-dev-dock]
 ---
 
 When a workflow crosses several repositories, opening them one by one means rebuilding the context every time. In [myDevDock](/en/projects/my-dev-dock/), a group remembers that selection. It points to the folders that already exist on your machine.

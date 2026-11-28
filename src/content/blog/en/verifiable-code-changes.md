@@ -4,6 +4,9 @@ title: "What makes a code change verifiable"
 description: "Three questions for reviewing agent-produced work before merging it."
 date: "2026-11-28"
 tags: [ai, engineering, developer-tools]
+format: note
+series: agentic-engineering
+projects: [rein]
 ---
 
 When an agent proposes a change, the diff is the beginning of the review. You need to know what was checked, what evidence exists, and what remains open. That distinction is the starting point of [REIN](/en/projects/rein/).

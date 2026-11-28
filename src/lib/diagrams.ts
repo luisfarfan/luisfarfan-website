@@ -1,4 +1,4 @@
-export async function setupDiagrams(blocks: HTMLPreElement[], sourceLabel: string) {
+export async function setupDiagrams(blocks: HTMLPreElement[], sourceLabel: string, scrollLabel: string) {
   const { default: mermaid } = await import('mermaid');
   await document.fonts.ready;
   const diagrams = blocks.map((pre) => {
@@ -7,13 +7,30 @@ export async function setupDiagrams(blocks: HTMLPreElement[], sourceLabel: strin
     const stage = document.createElement('div');
     stage.className = 'diagram-stage';
     stage.hidden = true;
+    const hint = document.createElement('p');
+    hint.className = 'diagram-scroll-hint';
+    hint.textContent = scrollLabel;
+    hint.setAttribute('aria-hidden', 'true');
     const details = document.createElement('details');
     details.open = true;
     const summary = document.createElement('summary');
     summary.textContent = sourceLabel;
     pre.before(figure);
     details.append(summary, pre);
-    figure.append(stage, details);
+    figure.append(stage, hint, details);
+    function syncOverflow() {
+      if (!stage.hidden && stage.scrollWidth > stage.clientWidth) {
+        stage.tabIndex = 0;
+        stage.setAttribute('role', 'region');
+        stage.setAttribute('aria-label', scrollLabel);
+      } else {
+        stage.removeAttribute('tabindex');
+        stage.removeAttribute('role');
+        stage.removeAttribute('aria-label');
+      }
+    }
+    new ResizeObserver(syncOverflow).observe(stage);
+    stage.addEventListener('diagram-layout', syncOverflow);
     return { stage, details, code: pre.textContent ?? '' };
   });
 
@@ -23,41 +40,57 @@ export async function setupDiagrams(blocks: HTMLPreElement[], sourceLabel: strin
     if (pending) return;
     pending = true;
     const dark = document.documentElement.dataset.theme === 'dark';
-    mermaid.initialize({
-      startOnLoad: false,
-      securityLevel: 'strict',
-      suppressErrorRendering: true,
-      theme: 'base',
-      flowchart: { htmlLabels: false, useMaxWidth: true },
-      themeVariables: {
-        darkMode: dark,
-        fontFamily: 'Instrument Sans Variable, sans-serif',
-        primaryColor: dark ? '#38323b' : '#f6ece7',
-        primaryBorderColor: dark ? '#a08a99' : '#b38476',
-        primaryTextColor: dark ? '#f5edf2' : '#332521',
-        lineColor: dark ? '#c6a7b5' : '#785a55',
-        edgeLabelBackground: dark ? '#252229' : '#f9f6f3',
-        background: dark ? '#252229' : '#f9f6f3',
-      },
-    });
-    for (const [index, diagram] of diagrams.entries()) {
-      try {
-        const { svg, bindFunctions } = await mermaid.render(`article-diagram-${version}-${index}`, diagram.code);
-        diagram.stage.innerHTML = svg;
-        bindFunctions?.(diagram.stage);
-        if (diagram.stage.hidden) diagram.details.open = false;
-        diagram.stage.hidden = false;
-      } catch {
-        diagram.stage.hidden = true;
-        diagram.details.open = true;
+    try {
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        suppressErrorRendering: true,
+        theme: 'base',
+        htmlLabels: false,
+        flowchart: { useMaxWidth: false, nodeSpacing: 20, rankSpacing: 25, padding: 10 },
+        themeVariables: {
+          darkMode: dark,
+          fontFamily: 'Instrument Sans Variable, sans-serif',
+          fontSize: '16px',
+          primaryColor: dark ? '#302849' : '#ece7fc',
+          primaryBorderColor: dark ? '#ab97df' : '#765bb7',
+          primaryTextColor: dark ? '#f2edf9' : '#241b36',
+          lineColor: dark ? '#b5a5cf' : '#6c5f7d',
+          edgeLabelBackground: dark ? '#222030' : '#f7f7fa',
+          background: dark ? '#222030' : '#f7f7fa',
+        },
+      });
+      for (const [index, diagram] of diagrams.entries()) {
+        try {
+          const { svg } = await mermaid.render(`article-diagram-${version}-${index}`, diagram.code);
+          const x = diagram.stage.scrollLeft;
+          diagram.stage.innerHTML = svg;
+          const image = diagram.stage.querySelector('svg');
+          if (image) {
+            const { width, height } = image.viewBox.baseVal;
+            if (width && height) {
+              image.removeAttribute('style');
+              image.setAttribute('width', String(Math.ceil(width)));
+              image.setAttribute('height', String(Math.ceil(height)));
+            }
+          }
+          if (diagram.stage.hidden) diagram.details.open = false;
+          diagram.stage.hidden = false;
+          diagram.stage.scrollLeft = x;
+          // Theme redraws can change intrinsic width without resizing the viewport.
+          diagram.stage.dispatchEvent(new Event('diagram-layout'));
+        } catch {
+          diagram.stage.hidden = true;
+          diagram.details.open = true;
+        }
       }
+    } finally {
+      version++;
+      pending = false;
+      if (dark !== (document.documentElement.dataset.theme === 'dark')) void draw();
     }
-    version++;
-    pending = false;
-    if (dark !== (document.documentElement.dataset.theme === 'dark')) void draw();
   }
 
-  const observer = new MutationObserver(() => void draw());
-  observer.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  new MutationObserver(() => void draw()).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   await draw();
 }

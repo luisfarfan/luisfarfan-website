@@ -1,0 +1,45 @@
+---
+import type { Locale } from '../lib/content';
+const { lang } = Astro.props as { lang: Locale };
+const es = lang === 'es';
+---
+<section class="inventory-demo" data-inventory-demo hidden
+  data-reserved={es ? 'Reserva confirmada' : 'Reservation confirmed'}
+  data-replayed={es ? 'Se recuperó la reserva anterior' : 'Previous reservation recovered'}
+  data-rejected={es ? 'Sin unidades disponibles' : 'No units available'}
+>
+  <h2 id="inventory-example">{es ? 'Prueba con la última unidad' : 'Try the last unit'}</h2>
+  <p>{es ? 'Modelo ilustrativo. Envía un pedido y repítelo para simular un reintento con la misma identidad.' : 'Illustrative model. Submit an order twice to simulate retrying with the same request identity.'}</p>
+  <div class="demo-controls">
+    <button class="button" type="button" data-order="web">{es ? 'Pedido web' : 'Web order'}</button>
+    <button class="button" type="button" data-order="store">{es ? 'Pedido en tienda' : 'In-store order'}</button>
+    <button class="button" type="button" data-reset>{es ? 'Reiniciar' : 'Reset'}</button>
+  </div>
+  <p class="demo-result" role="status">
+    {es ? 'Unidades disponibles' : 'Available units'} <strong data-stock>1</strong>
+    <span data-result></span>
+  </p>
+</section>
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-inventory-demo]');
+  if (demo) {
+    const stock = demo.querySelector<HTMLElement>('[data-stock]')!;
+    const result = demo.querySelector<HTMLElement>('[data-result]')!;
+    let reserved: string | undefined;
+    for (const order of demo.querySelectorAll<HTMLButtonElement>('[data-order]')) {
+      order.addEventListener('click', () => {
+        const request = order.dataset.order;
+        const outcome = reserved === request ? 'replayed' : reserved ? 'rejected' : 'reserved';
+        reserved ??= request;
+        stock.textContent = '0';
+        result.textContent = ` · ${demo.dataset[outcome]}`;
+      });
+    }
+    demo.querySelector('[data-reset]')?.addEventListener('click', () => {
+      reserved = undefined;
+      stock.textContent = '1';
+      result.textContent = '';
+    });
+    demo.hidden = false;
+  }
+</script>

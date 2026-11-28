@@ -2,7 +2,7 @@
 lang: es
 title: myDevDock
 order: 50
-status: released
+status: archived
 group: project
 featured: false
 category: Herramientas de desarrollo
@@ -35,3 +35,5 @@ myDevDock agrupa repositorios que sueles abrir juntos. Un grupo guarda una selec
 ## Descubrimiento local y accesos repetibles
 
 La aplicación detecta repositorios y monorepos en las carpetas registradas. Mantiene separadas la detección y la acción de abrir un grupo. El grupo funciona desde el escritorio o desde Raycast. La nota [Agrupar repositorios en myDevDock](/writing/devhub-tauri/) entra en esa decisión.
+
+El repositorio público está archivado en GitHub. Las versiones publicadas siguen disponibles en el historial del proyecto.

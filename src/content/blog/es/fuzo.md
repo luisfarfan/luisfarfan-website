@@ -5,6 +5,7 @@ description: "Qué cambia al modelar la convocatoria, el marcador y la tabla com
 date: "2026-04-18"
 tags: ["product", "architecture"]
 archive: true
+format: experiment
 ---
 
 FuZo exploraba un problema del fútbol amateur: la convocatoria puede quedar en un grupo de chat y el resultado en otro. Si el grupo quiere saber cómo le fue durante la temporada, tiene que reconstruir los partidos antes de poder sumar nada.

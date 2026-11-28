@@ -6,6 +6,7 @@ date: "2026-04-20"
 tags: ["engineering", "ai", "architecture"]
 archive: true
 repositories: [{"name": "CodeReborn Engine", "url": "https://github.com/luisfarfan/codereborn-engine"}]
+series: deep-dives
 ---
 
 En CodeReborn Engine, la primera fase documentada es un detector de tecnologías. Se apoya en datos que ya están en el repositorio: manifiestos, configuración y archivos de compilación. Esa salida se puede repetir sobre la misma revisión y contrastar con lo que hay en disco.
@@ -16,9 +17,9 @@ En CodeReborn Engine, la primera fase documentada es un detector de tecnologías
 flowchart TD
   accTitle: Inspección previa al análisis con un modelo
   accDescr: La revisión pasa por inspección local. La evidencia resultante limita las preguntas al modelo.
-  A[Revisión del repositorio] --> B[Inspección local]
-  B --> C[Evidencia por archivo]
-  C --> D[Preguntas que necesitan interpretación]
+  A[Revisión] --> B[Escaneo local]
+  B --> C[Evidencia]
+  C --> D[Consulta al modelo]
 ```
 
 Una dependencia declarada es evidencia de configuración. Decidir dónde se usa o por qué existe requiere leer otras partes del código. Mantener esas preguntas separadas permite revisar de dónde sale cada respuesta.

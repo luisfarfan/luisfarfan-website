@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/geist-mono/index.css';
-import '@fontsource-variable/source-serif-4';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { identity, ui } from '../config/identity';
 import { href, locales, type Locale, type Section } from '../lib/content';
@@ -16,8 +15,8 @@ interface Props {
 const { lang, path = '', title, description, section, alternate = true, noindex, kind, date, keywords, image = identity.image } = Astro.props;
 const t = ui[lang];
 const other = lang === 'es' ? 'en' : 'es';
-const primary = ['projects', 'writing', 'about'] as const;
-const secondary = ['now', 'lab', 'changelog', 'contact'] as const;
+const primary = ['writing', 'projects', 'lab', 'about'] as const;
+const secondary = ['now', 'changelog', 'contact'] as const;
 const url = (p: string) => new URL(p, Astro.site!).href;
 const canonical = url(href(lang, path));
 const titleTag = path ? `${title} · ${identity.name}` : `${identity.name} · ${t.role}`;
@@ -40,7 +39,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titleTag}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f9f8f5" />
+    <meta name="theme-color" content="#f7f7fa" />
     <script is:inline>
       (() => {
         let theme;
@@ -82,7 +81,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
           {primary.map((key) => <a href={href(lang, key)} aria-current={section === key ? path === key ? 'page' : 'location' : undefined}>{t.nav[key]}</a>)}
         </nav>
         <div class="header-controls">
-          <a class="language" href={href(other, alternate ? path : '')} hreflang={other} lang={other} aria-label={other === 'es' ? 'Español' : 'English'}>{other.toUpperCase()}</a>
+          <a class="language" href={href(other, alternate ? path : '')} hreflang={other} lang={other} aria-label={other === 'es' ? 'ES · Español' : 'EN · English'}>{other.toUpperCase()}</a>
           <ThemeToggle lang={lang} />
         </div>
       </div>

@@ -7,6 +7,8 @@ tags: ["engineering", "developer-tools"]
 archive: true
 repositories: [{"name": "myDevDock", "url": "https://github.com/luisfarfan/my-dev-dock"}]
 media: ["my-dev-dock"]
+series: open-source
+projects: [my-dev-dock]
 ---
 
 Cuando un flujo de trabajo cruza varios repositorios, abrir uno por uno obliga a reconstruir el contexto cada vez. En [myDevDock](/projects/my-dev-dock/), un grupo guarda esa selección. Es un acceso a las carpetas que ya existen en tu máquina.

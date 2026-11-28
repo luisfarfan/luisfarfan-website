@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { dateLabel, href, entryPath, readingMinutes, type Locale } from '../lib/content';
+import { formats } from '../config/editorial';
 import { ui } from '../config/identity';
 interface Props { entries: CollectionEntry<'writing'>[]; lang: Locale; compact?: boolean }
 const { entries, lang, compact = false } = Astro.props;
@@ -8,7 +9,7 @@ const { entries, lang, compact = false } = Astro.props;
 <ul class:list={['entry-list clean', { compact }]}>
   {entries.map((entry) => <li>
     <a href={href(lang, entryPath(entry))}>
-      <div><h3>{entry.data.title}</h3>{!compact && <p>{entry.data.description}</p>}</div>
+      <div><span class="entry-format meta">{formats[entry.data.format][lang]}</span><h3>{entry.data.title}</h3>{!compact && <p>{entry.data.description}</p>}</div>
       <div class="entry-date meta">
         <time datetime={entry.data.date.toISOString().slice(0, 10)}>{dateLabel(entry.data.date, lang)}</time>
         {!compact && <span>{readingMinutes(entry.body)} {ui[lang].readingTime}</span>}
